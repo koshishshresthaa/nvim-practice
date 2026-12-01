@@ -22,7 +22,7 @@ TASK 1 - Move down to the practice line
     Press  j  a few times to go down, k to go up. (More on Day 2.)
     Move the cursor onto the line below that starts with -->
 
---> My name is
+--> My name is Koshish
 
 TASK 2 - Type something
     1. Put the cursor on the line above.
@@ -39,7 +39,7 @@ TASK 4 - Insert in the middle
     Move onto the X below using  l (right) and h (left), press  i,
     type the word  really  and a space, then Esc.
 
---> Neovim is Xfun.
+--> Neovim is really Xfun.
 
     Expected:  Neovim is really Xfun.
 
@@ -75,7 +75,7 @@ CHECK YOURSELF (no peeking above)
     [ ] Undo it. Redo it.
     [ ] Save and quit with ONE command.
 
---> Day one is
+--> Day one is done
 
 AFTER THE LESSON
     Open PROGRESS.txt and tick Day 1:   nvim PROGRESS.txt

@@ -5,8 +5,8 @@ Tick a day off: put the cursor between the brackets and press  r  then  x
 Save with  :w  and quit with  :q
 
 WEEK 1  SURVIVAL
-    [ ] Day 1   week1/day01-modes.txt
-    [ ] Day 2   week1/day02-moving.txt
+    [x] Day 1   week1/day01-modes.txt
+    [x] Day 2   week1/day02-moving.txt
     [ ] Day 3   week1/day03-insert.txt
     [ ] Day 4   week1/day04-delete-copy-paste.txt
     [ ] Day 5   week1/day05-review.txt
