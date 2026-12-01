@@ -1,0 +1,94 @@
+DAY 12 - THE FILE EXPLORER
+==========================
+Goal: create, rename, move and delete files without leaving Neovim.
+Time: 15 minutes
+
+Start as always:   cd ~/nvim-practice && nvim
+
+    Space e     open / close the explorer sidebar
+
+Use the explorer for file MANAGEMENT. For opening files, Space Space
+from yesterday is faster.
+
+Inside the explorer (cursor in the sidebar):
+
+    j k         move down / up
+    l  Enter    open the file, or expand the folder
+    h           collapse the folder
+    a           add a file (end the name with / to make a folder)
+    r           rename
+    d           delete (asks for confirmation)
+    c           copy
+    m           move
+    H           show / hide hidden files (dotfiles)
+    ?           show all explorer keys
+    Ctrl-l      jump from the sidebar to the editor
+    Ctrl-h      jump from the editor back to the sidebar
+
+------------------------------------------------------------------------------
+TASK 1 - Look around
+    1. Space e.
+    2. Move to "playground" with j, press  l  to expand it.
+    3. Expand "data". Collapse it again with  h.
+    4. Open main.py with  l.  The cursor jumps into the file.
+    5. Ctrl-h goes back to the sidebar. Ctrl-l returns to the file.
+
+TASK 2 - Create a file
+    1. In the sidebar, put the cursor on the "playground" folder.
+    2. Press  a,  type   scratch.py   Enter.
+    3. The file opens. Type:   print("hello from scratch")
+    4. Save with  :w
+
+TASK 3 - Create a folder with a file in it
+    1. Cursor on "playground" again. Press  a.
+    2. Type   drafts/idea.txt   Enter.  The folder is created for you.
+
+TASK 4 - Rename
+    1. Cursor on scratch.py. Press  r.
+    2. Change the name to  experiment.py   Enter.
+
+TASK 5 - Copy and move
+    1. Cursor on experiment.py. Press  c,  name the copy  experiment2.py
+    2. Cursor on experiment2.py. Press  m  and move it into drafts/
+       (edit the path so it ends in  drafts/experiment2.py).
+
+TASK 6 - Delete
+    Delete everything you created today:
+        experiment.py
+        the whole drafts folder (cursor on the folder, press d)
+
+TASK 7 - Hidden files
+    Press  H  in the sidebar. The .git folder appears. Press  H  again.
+
+TASK 8 - Close it
+    Space e  closes the sidebar. Your editing space is full width again.
+    Most Neovim users keep it closed nearly all the time.
+
+------------------------------------------------------------------------------
+TODAY'S KEYS
+    Space e          toggle explorer
+    l / h            open or expand / collapse
+    a  r  d  c  m    add, rename, delete, copy, move
+    H                toggle hidden files
+    Ctrl-h Ctrl-l    move between sidebar and editor
+
+CHECK YOURSELF
+    [ ] Create playground/todo.txt from the explorer and write one line.
+    [ ] Rename it to done.txt.
+    [ ] Delete it.
+    [ ] Close the explorer and open report.py WITHOUT the explorer.
+
+------------------------------------------------------------------------------
+TMUX MINUTE 6 - More splits, resizing                              (3 min)
+    1. In the shell pane press  Ctrl-b "   (double quote): split top /
+       bottom. Useful for a test runner under your shell.
+    2. Resize: press  Ctrl-b,  then HOLD Ctrl and tap an arrow key a few
+       times. The border moves one cell per tap.
+    3. Ctrl-b Space   cycles through ready-made layouts. Press it until
+       you are back to something you like.
+    4. Close the extra pane with  Ctrl-b x.
+
+    New:   Ctrl-b "   split top / bottom      Ctrl-b Ctrl-arrow   resize
+           Ctrl-b Space   next layout
+
+vim: set nospell:

@@ -1,0 +1,96 @@
+DAY 16 - LAZYGIT BASICS
+=======================
+Goal: stage, commit and inspect history without typing git commands.
+Time: 20 minutes
+
+Start:   cd ~/nvim-practice && nvim
+
+    Space g g     open lazygit (a full-screen git interface)
+    q             close it and return to your code
+
+This folder is a git repository. Everything you edited in weeks 1-3 shows
+up as uncommitted changes, which is perfect practice material.
+
+THE LAYOUT
+    Left side, five panels. Jump with the number keys:
+        1 Status    2 Files    3 Branches    4 Commits    5 Stash
+    Right side: details (the diff) of whatever is selected on the left.
+
+    Everywhere:   j k  move      ?  show ALL keys for this panel
+                  h l or Tab  previous / next panel       q  quit
+
+    In the Files panel (2):
+        Space     stage / unstage the file under the cursor
+        a         stage / unstage ALL files
+        Enter     open the file to stage individual lines
+        c         commit
+        d         discard changes to this file (asks first)
+        e         edit the file in Neovim
+
+------------------------------------------------------------------------------
+TASK 1 - Look
+    1. Press  Space g g.
+    2. Press  2.  These are your changed lesson files.
+    3. Move with j / k and read each diff on the right.
+       Red = removed, green = added.
+
+TASK 2 - Stage one file and commit it
+    1. Cursor on  PROGRESS.txt.  Press  Space.  It turns green (staged).
+    2. Press  c.  Type this message and press Enter:
+
+            [config]: PROJ-00 track practice progress
+
+       (Same format as your work commits: [type]: TICKET message.)
+    3. Press  4.  Your commit is at the top of the history.
+
+TASK 3 - Stage everything and commit
+    1. Press  2,  then  a  to stage all remaining files.
+    2. Press  c  and commit with:
+
+            [config]: PROJ-00 finish weeks 1 to 3 exercises
+
+TASK 4 - Read history
+    1. Press  4  (Commits). Move to a commit, press  Enter.
+       You see the files it changed. Enter on a file shows its diff.
+    2. Press  Esc  to go back up one level each time.
+
+TASK 5 - Make a change and discard it
+    1. Press  q  to return to Neovim.
+    2. Open playground/pricing.py and change TAX_RATE to 0.99. Save.
+    3. Space g g,  2,  select pricing.py. Read the diff.
+    4. Press  d  and confirm "Discard changes".
+    5. Press  q.  The file in Neovim is back to 0.13.
+
+    This replaces  "git restore <file>"  from the README.
+
+TASK 6 - Stage only part of a file
+    1. In pricing.py make TWO separate changes, far apart:
+         - change BULK_THRESHOLD to 20
+         - add a comment line at the very bottom:  # end of file
+       Save.
+    2. Space g g,  2,  cursor on pricing.py, press  Enter.
+    3. You are in the staging view. j / k move by line.
+       Move onto the BULK_THRESHOLD change, press  Space  to stage it.
+       (Press  a  to switch between selecting lines and whole hunks.)
+    4. Esc back to Files. The file is shown as partly staged.
+    5. Commit with:   [feat]: PROJ-00 raise bulk threshold
+    6. Discard the leftover comment with  d.
+
+TASK 7 - Help
+    In any panel press  ?  and scroll the list. Esc closes it.
+    Everything lazygit can do is listed there. You do not need to
+    memorise more than Space, a, c, d and q today.
+
+------------------------------------------------------------------------------
+TODAY'S KEYS
+    Space g g         open lazygit            q      quit
+    1 2 3 4 5         jump to panel           ?      help
+    Space  a          stage file / all        c      commit
+    d                 discard                 Enter  go deeper, Esc back
+
+CHECK YOURSELF
+    [ ] Tick Day 16 in PROGRESS.txt and commit ONLY that file.
+    [ ] Show the diff of your last commit.
+    [ ] Make a change to main.py and throw it away from lazygit.
+
+vim: set nospell:

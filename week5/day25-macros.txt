@@ -1,0 +1,138 @@
+DAY 25 - MACROS
+===============
+Goal: record an edit once and replay it on 100 lines.  Time: 25 minutes
+
+THE ONE IDEA
+    A macro is a recording of your keys.
+
+        qa        start recording into register a  (bottom shows "recording")
+        ...       do the edit ONCE
+        q         stop recording
+        @a        replay it
+        @@        replay the last one again
+        5@a       replay it five times
+
+THE RECIPE FOR A MACRO THAT WORKS EVERY TIME
+        1. Start in a known place:      0  (start of line)
+        2. Move by MEANING, not by counting:  use w, f, $, text objects.
+           Never use l l l l or arrow keys, lines differ in length.
+        3. End by moving to the next line:   j
+    Then the macro can simply be repeated.
+
+------------------------------------------------------------------------------
+TASK 1 - Your first macro
+    Turn each line into   price_apple = 3
+    On the first line record:
+
+        qa              start recording
+        0               go to start of line
+        w               onto the fruit name (skips the arrow)
+        iprice_ Esc     insert the prefix
+        e               end of the word
+        a = Esc         append " =" after it  (type: a, space, =, Esc)
+        j               next line
+        q               stop
+
+    Then press  @a  on the second line, and  @@  for the rest.
+
+--> apple 3
+--> banana 7
+--> cherry 12
+--> mango 4
+--> papaya 9
+
+TASK 2 - Replay with a count
+    Record on the first line: put a full stop at the end and capitalise
+    the first letter.
+
+        qb   0   w   ~   A.  Esc   j   q
+
+    Then  4@b  finishes the rest in one go.
+
+--> first sentence
+--> second sentence
+--> third sentence
+--> fourth sentence
+--> fifth sentence
+
+TASK 3 - Macro using text objects
+    Swap the two arguments of every call. One way, cursor on the line:
+
+        qc
+        0  f(  l        go inside the bracket, onto the first argument
+        dt,             cut the first argument (up to the comma)
+        f)              jump to the closing bracket
+        i,  space  Esc  insert ", " before it
+        p               paste the first argument   (see note)
+        0  f(  l        back to the start of the arguments
+        2x              remove the leftover ", "
+        j  q
+
+    Note: this is deliberately fiddly. Go slowly, and if it goes wrong
+    press  q  to stop,  u  to undo, and record again. That is normal.
+
+--> move(source, target)
+--> copy(left, right)
+--> link(old, new)
+
+    Expected:  move(target, source)  etc.
+
+TASK 4 - Run a macro on selected lines
+    :normal @a   runs the macro on every line of a selection, even if the
+    macro does not end with j.
+    Record  qd  0  w  i-  space  Esc  q   on the first line (and undo it).
+    Select all five lines with V, press  :  and type  normal @d
+
+--> milk
+--> eggs
+--> flour
+--> sugar
+--> butter
+
+TASK 5 - Often you do not need a macro
+    The same job as Task 4 without recording anything. Select the lines:
+
+        :normal A,          appends a comma to every selected line
+
+    And remember the dot command from Day 9 for small repeats.
+
+--> one
+--> two
+--> three
+
+TASK 6 - Real world: macro plus numbering
+    Turn the lines into
+            name = row[0]
+            price = row[1]
+            stock = row[2]
+            category = row[3]
+
+    1. Record on the first line:   qe  0  w  A = row[0]  Esc  j  q
+       (After typing [ the closing ] appears by itself. Type it anyway,
+       the cursor just steps over it.)
+    2. Replay on the others:  3@e.  All four lines now end in row[0].
+    3. Select lines 2 to 4 (V then 2j) and press  g Ctrl-a.
+       Each selected line is increased by one more than the line before.
+
+--> name
+--> price
+--> stock
+--> category
+
+------------------------------------------------------------------------------
+TODAY'S KEYS
+    q{a-z} ... q        record               @{a-z}    replay
+    @@                  replay last          {n}@a     replay n times
+    :'<,'>normal @a     run on selection     :normal A,   any keys per line
+    :reg a              look at what a macro contains
+
+CHECK YOURSELF
+    [ ] Turn each line below into   - [ ] task   with one macro.
+    [ ] Apply it to all lines with a count.
+
+--> write tests
+--> fix bug
+--> update docs
+--> open pull request
+
+vim: set nospell:

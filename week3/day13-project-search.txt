@@ -1,0 +1,82 @@
+DAY 13 - SEARCHING THE WHOLE PROJECT
+====================================
+Goal: find any text, symbol, command or help page.     Time: 20 minutes
+
+Start:   cd ~/nvim-practice && nvim
+
+    Space /        search text in every file      (VS Code: Ctrl+Shift+F)
+    Space s w      search the word under the cursor in every file
+    Space s b      search lines in the current file only
+    Space s s      symbols (functions, classes) in the current file
+    Space s R      reopen the last search exactly where you left it
+    Space s k      search all key mappings
+    Space s h      search the help
+    Space s C      search commands               (VS Code: Ctrl+Shift+P)
+
+All of them open the same kind of picker as Space Space:
+type to filter, Ctrl-j / Ctrl-k to move, Enter to jump, Esc Esc to cancel.
+The right side shows a live preview.
+
+------------------------------------------------------------------------------
+TASK 1 - Text search
+    1. Press  Space /
+    2. Type   apply_tax
+    3. Move through the results and watch the preview change.
+    4. Press Enter on the result inside report.py. You land on that line.
+
+    Question: how many PYTHON files mention apply_tax?   (answer: 3.
+    These lesson files mention it too, so the list is longer.)
+
+TASK 2 - Come back to the results
+    Press  Space s R.  Your search is back, same position.
+    Pick a different result this time.
+
+TASK 3 - Word under the cursor
+    1. Open playground/inventory.py  (Space Space, inv).
+    2. Put the cursor on  is_available  (use /is_av Enter).
+    3. Press  Space s w.  Every use in the project is listed.
+
+TASK 4 - Search inside one file
+    1. Still in inventory.py press  Space s b
+    2. Type  return.  You see every return statement in this file.
+    3. Enter on one to jump there.
+
+TASK 5 - Symbols                       (VS Code: Ctrl+Shift+O)
+    1. In inventory.py press  Space s s
+    2. You get the outline: the class, its methods, the functions.
+    3. Type  find  Enter.  You jump to find_item.
+
+    (This uses the Python language server. If the list is empty, wait a
+    few seconds after opening the file and try again.)
+
+TASK 6 - "What was that key again?"
+    1. Press  Space s k
+    2. Type  lazygit.  You see which keys open it.
+    3. Esc. Try again with  buffer,  then  explorer.
+
+    This picker is how you answer every "how do I...?" from now on.
+
+TASK 7 - The help
+    1. Press  Space s h,  type  text-objects,  Enter.
+    2. You are in Neovim's manual. Scroll with Ctrl-d / Ctrl-u.
+    3. Close the help window with  :q
+
+TASK 8 - Commands
+    1. Press  Space s C,  type  Lazy.
+    2. Enter on "Lazy" opens the plugin manager. Press  q  to close it.
+
+------------------------------------------------------------------------------
+TODAY'S KEYS
+    Space /       grep project        Space s w    grep word under cursor
+    Space s b     lines in buffer     Space s s    symbols in file
+    Space s R     resume last picker
+    Space s k     keymaps             Space s h    help
+    Space s C     commands
+
+CHECK YOURSELF
+    [ ] Find every place the text "category" appears in the playground.
+    [ ] Jump to the function order_total using the symbol picker.
+    [ ] Find out which key toggles line wrapping (search keymaps for wrap).
+    [ ] Find which file contains the text "OUT OF STOCK" and open it.
+
+vim: set nospell:

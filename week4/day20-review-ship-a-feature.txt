@@ -1,0 +1,86 @@
+DAY 20 - REVIEW: SHIP A SMALL FEATURE END TO END
+================================================
+Goal: do a complete piece of work with no VS Code and no mouse.
+Time: 30 minutes
+
+No new keys. Do NOT ask Claude Code to write this one: the point is your
+own hands. Keep CHEATSHEET.txt closed until you are truly stuck.
+
+THE FEATURE
+    Add an "out of stock" report to the practice shop.
+
+------------------------------------------------------------------------------
+STEP 1 - Branch
+    In lazygit create and switch to:
+            feature/PROJ-00-out-of-stock-report
+
+STEP 2 - Explore before you write            (no explorer sidebar)
+    a) Find where "OUT OF STOCK" or "SOLD OUT" is printed.     Space /
+    b) Jump to the definition of is_available from there.      gd
+    c) List every place is_available is used.                  gr
+    d) Come back to where you started.                         Ctrl-o
+
+STEP 3 - Write the function
+    Open report.py. Go to the end of the file (G) and add:
+
+        def out_of_stock_report(items):
+            """Return the names of items with no stock, one per line."""
+            names = []
+            for item in items:
+                if not item.is_available():
+                    names.append(item.name)
+            return "\n".join(names)
+
+    Tips:  yip on stock_report and  p  at the end gives you a skeleton to
+    edit with ciw and ci". Let completion write  is_available  for you.
+
+STEP 4 - Use it
+    Open main.py in a split (Space |). Add  out_of_stock_report  to the
+    import line, and print the report after the price list:
+
+        print("OUT OF STOCK")
+        print(out_of_stock_report(items))
+        print()
+
+    Tip: copy the three PRICES lines with  V2jy  and paste, then change
+    the text with ci" and the function name with ciw.
+
+STEP 5 - Run
+    Ctrl-/   python3 playground/main.py
+    Expected new section:
+        OUT OF STOCK
+        mango
+        yogurt
+
+STEP 6 - Check for problems
+    Space x x   The list should be empty. Fix anything it shows.
+
+STEP 7 - Review your own diff
+    Space g d,  then  ]h  through each file. Preview one hunk.
+
+STEP 8 - Commit in two steps
+    In lazygit stage report.py only and commit:
+            [feat]: PROJ-00 add out of stock report
+    Then stage main.py and commit:
+            [feat]: PROJ-00 print out of stock report
+
+STEP 9 - Oops
+    The heading should say "SOLD OUT". Change it, save, stage, and AMEND
+    the last commit instead of creating a third one.
+
+STEP 10 - Merge and clean up
+    Check out main (or master), merge the feature branch, delete it.
+
+------------------------------------------------------------------------------
+SCORE YOURSELF
+    [ ] I never touched the mouse.
+    [ ] I never used the arrow keys in Normal mode.
+    [ ] I used a text object (ciw, ci", ...) at least three times.
+    [ ] I used gd / Ctrl-o instead of searching by hand.
+    [ ] I did all git work inside lazygit.
+
+    4 or 5 ticks: Neovim is your editor now. Stop opening VS Code.
+    Fewer: redo this lesson on Monday with a different feature name.
+    It will go twice as fast.
+
+vim: set nospell:

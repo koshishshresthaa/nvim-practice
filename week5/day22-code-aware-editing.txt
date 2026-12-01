@@ -1,0 +1,112 @@
+DAY 22 - CODE-AWARE EDITING
+===========================
+Goal: operate on functions, arguments and blocks as single objects.
+Time: 20 minutes
+
+Open playground/inventory.py. Commit your work first so you can reset
+with lazygit (d on the file) when you finish.
+
+PART 1 - CODE TEXT OBJECTS
+    LazyVim understands the structure of your code, so there are more
+    objects than the ones from Day 7:
+
+        f    function            c    class
+        a    argument            o    block / loop / conditional
+        u    function call       g    the whole file
+        q    any quote           b    any bracket
+
+    Same grammar as always:  operator + i/a + object
+
+        daf    delete a whole function
+        yif    copy the body of a function
+        cia    change one argument
+        daa    delete an argument AND its comma
+        vio    select the body of the if / for you are in
+        yag    copy the entire file
+        ciq    change inside whatever quotes you are in
+        dib    delete inside whatever brackets you are in
+
+TASK 1  Put the cursor anywhere inside  find_item.  Press  vaf.
+        The whole function is selected. Esc. Now  vif:  only the body.
+
+TASK 2  Cursor inside  items_in_category.  Press  daf.  Gone.
+        Go to the end of the file (G) and press  p.  You just moved a
+        function. Undo both with u u.
+
+TASK 3  Arguments. On the "def __init__" line put the cursor on  stock
+        and press  daa.  The argument and its comma disappear cleanly.
+        Undo. Now  cia  and type  quantity.  Undo.
+
+TASK 4  Cursor inside the  for  loop of find_item. Press  vio  to select
+        the loop body, then  ao  to grow to the whole loop. Esc.
+
+TASK 5  Press  yag.  The whole file is copied. Open a new buffer
+        (Space f n) and paste with  p.  Close it:  Space b d  and choose
+        not to save.
+
+TASK 6  Growing a selection step by step:
+        Ctrl-Space    start selecting / grow to the next bigger piece
+        Backspace     shrink again
+        Put the cursor on  item.name  and press Ctrl-Space four times.
+
+------------------------------------------------------------------------------
+PART 2 - EVERYDAY LINE TOOLS
+
+    gcc         comment / uncomment the line        (VS Code: Ctrl+/)
+    gc{motion}  comment a region:  gcap  paragraph,  gcaf  function
+    gc          in Visual mode: comment the selection
+    Alt-j Alt-k move the current line down / up     (VS Code: Alt+arrows)
+    >>  <<      indent / unindent the line
+    J           join the next line onto this one
+    ~           flip the case of a character
+    gUiw guiw   make a word UPPERCASE / lowercase
+    Ctrl-a Ctrl-x   add / subtract 1 from the number under the cursor
+
+TASK 7  Comment out the  describe  method:  cursor inside it,  gcaf.
+        Uncomment with the same keys.
+
+TASK 8  Put the cursor on the  DATA_FILE  line and press  Alt-j  three
+        times, then  Alt-k  three times.
+
+TASK 9  Fix these using the tools above.
+
+--> the constant max_retries should be uppercase      (gUiw on the word)
+--> count = 9                                         (make it 10: Ctrl-a)
+--> timeout = 100                                     (make it 95: 5 Ctrl-x)
+--> this sentence
+--> was split in two                                  (J on the first line)
+
+TASK 10  Reset inventory.py:  Space g h R   (or  d  in lazygit).
+
+------------------------------------------------------------------------------
+TODAY'S KEYS
+    af if  ac ic  aa ia  ao io  ag  iq  ib      code text objects
+    Ctrl-Space / Backspace                      grow / shrink selection
+    gcc  gc{motion}                             comment
+    Alt-j  Alt-k                                move line
+    >>  <<  J  ~  gUiw  Ctrl-a  Ctrl-x
+
+CHECK YOURSELF  (in inventory.py, then reset the file)
+    [ ] Move the function available_items above load_items.
+    [ ] Rename the second argument of find_item using cia.
+    [ ] Comment out the whole Item class with one command.
+
+------------------------------------------------------------------------------
+TMUX MINUTE 9 - One session per project                            (4 min)
+    A SESSION is a whole workspace. Keep one per project and switch
+    between them instead of closing things.
+
+    1. Detach (Ctrl-b d). In the plain shell run:
+            tmux new -s scratch -c ~
+    2. You are in a second session. Look at the left of the green bar.
+    3. Ctrl-b s      session list. Move with j / k, Enter on "practice".
+    4. Ctrl-b s      again, go back to "scratch".
+    5. Ctrl-b $      rename the session to  temp.
+    6. Ctrl-b d,  then:
+            tmux ls
+            tmux kill-session -t temp
+
+    New:   tmux new -s NAME      Ctrl-b s   switch      Ctrl-b $   rename
+           tmux ls               tmux kill-session -t NAME
+
+vim: set nospell:

@@ -1,0 +1,119 @@
+CHEATSHEET  -  every key from the course       ("Space" = leader key)
+=====================================================================
+
+EMERGENCY
+    Esc Esc      back to Normal mode         u / Ctrl-r   undo / redo
+    :q!          quit without saving         :checktime   reload from disk
+
+MODES
+    i a          insert before / after       I A          line start / end
+    o O          new line below / above      Esc          Normal mode
+    v V Ctrl-v   visual: chars, lines, block (Ctrl-q in Windows Terminal)
+
+SAVE / QUIT
+    :w  :wa      save / save all             :q  :wq      quit / save+quit
+    Ctrl-s       save                        Space q q    quit Neovim
+
+MOVE
+    h j k l      left down up right          w b e        word motions
+    0 ^ $        line start / first / end    gg G {n}G    top, bottom, line
+    f t F T      to character on line        ; ,          repeat f/t
+                 (after f: f again = next, Esc before a NEW f search)
+    { }          paragraph                   %            matching bracket
+    Ctrl-d/u     half page                   zz           centre line
+    s{xx}        flash jump to visible text
+    ]f [f        next / prev function        ]c [c        class
+    Ctrl-o/i     jump back / forward         g;           last edit
+    m{a} '{a}    set / go to mark
+
+EDIT  (operator + motion or text object)
+    d c y        delete, change, yank        dd cc yy     whole line
+    D C          to end of line              x r{c}       delete / replace char
+    p P          paste after / before        .            repeat last change
+    >> <<        indent                      J            join lines
+    gcc gc{m}    comment                     Alt-j/k      move line
+    ~ gU gu      case                        Ctrl-a/x     number +1 / -1
+
+TEXT OBJECTS  (i = inside, a = around)
+    w word   p paragraph   " ' ` quotes   ( [ { brackets   t tag
+    f function   c class   a argument   o block   g whole file
+    q any quote  b any bracket
+    examples:  ciw  ci"  di(  dap  yif  daa  vaf
+    Ctrl-Space / Backspace    grow / shrink selection
+
+SEARCH
+    /text ?text  search fwd / back           n N          next / previous
+    * #          word under cursor           Esc          clear highlight
+    cgn          change next match, then .
+    :s/a/b/g     line     :%s/a/b/gc  file, confirm     V... :s  selection
+    :g/pat/d     delete matching lines
+
+REGISTERS AND MACROS
+    "ay "ap      named register              "0p          last yank
+    "_d          delete without copying      :reg         list
+    Ctrl-r {r}   paste register in Insert    Space s "    register picker
+    qa ... q     record macro                @a @@ 5@a    replay
+    :normal @a   run on selected lines
+
+FILES AND BUFFERS
+    Space Space  find file                   Space f r    recent files
+    Space ,      open buffers                Space b b    last buffer
+    Shift-h/l    prev / next buffer          Space b d    close buffer
+    Space b o    close other buffers         Space f n    new file
+    Space e      explorer  (a add, r rename, d delete, c copy, m move)
+
+SEARCH THE PROJECT
+    Space /      grep                        Space s w    grep word
+    Space s b    lines in file               Space s s    symbols
+    Space s R    resume last picker          Space s r    search + replace
+    Space s k    keymaps                     Space s h    help
+    Space s C    commands                    Ctrl-q       picker -> quickfix
+    ]q [q        quickfix next / prev        :cdo {cmd}   run on each entry
+
+WINDOWS AND TERMINAL
+    Space |  -   split right / below         Ctrl-h/j/k/l move between
+    Space w d    close window                Space w m    zoom
+    Ctrl-/       toggle terminal             Esc Esc      terminal Normal mode
+
+CODE
+    gd gr K      definition, references, hover
+    Space c r    rename                      Space c a    code action
+    Space c f    format                      Space c d    line diagnostic
+    ]d [d        next / prev problem         Space x x    all problems
+    Ctrl-n/p     completion menu             Enter / Ctrl-e  accept / close
+
+GIT
+    Space g g    lazygit                     ]h [h        next / prev hunk
+    Space g h p  preview hunk                Space g h r  reset hunk
+    Space g h s  stage hunk                  Space g h R  reset file
+    Space g h b  blame line                  Space g d    all hunks
+    Space g s    changed files               Space g l/f  log / file history
+
+LAZYGIT
+    1-5 panels   ? help   q quit   Enter deeper   Esc back
+    Space stage  a stage all  c commit  A amend  d discard  s stash
+    Branches: n new, Space checkout, M merge, d delete
+    Commits: r reword        z / Z undo / redo        P push   p pull
+
+TMUX  (press Ctrl-b, release, then the key)
+    ./practice tmux   practice workspace     d            detach
+    %  "         split right / below         arrow        move pane
+    z            zoom pane                   x            close pane
+    Ctrl-arrow   resize pane                 Space        next layout
+    c            new window                  n  p  0-9    switch window
+    ,            rename window               $            rename session
+    s            switch session              w            tree of everything
+    [            scroll mode (vi keys, / search, q quit)
+    Space Enter  select + copy (in scroll)   ]            paste
+    ?            list all keys               q            pane numbers
+    tmux new -s NAME     tmux attach -t NAME     tmux ls
+    tmux kill-session -t NAME                    tmux source ~/.tmux.conf
+    Shift+drag then Ctrl+Shift+C    copy to the Windows clipboard
+
+CONFIG
+    Space f c    config files                Space u ...  toggles
+    :LazyExtras  bundles                     Space l      plugins
+    Space c m    Mason (tools)               :checkhealth
+    Space q s    restore session             Space u C    colour schemes
+
+vim: set nospell:

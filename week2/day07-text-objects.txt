@@ -1,0 +1,121 @@
+DAY 7 - TEXT OBJECTS
+====================
+Goal: edit "the thing I am inside of" from anywhere in it.   Time: 20 minutes
+
+THE ONE IDEA
+    Yesterday the cursor had to sit at the START of what you changed.
+    Text objects remove that. The cursor can be anywhere inside.
+
+        OPERATOR  +  i or a  +  OBJECT
+                     i = inside (just the content)
+                     a = around (content plus its quotes/brackets/space)
+
+    Objects:
+        w    word                  p    paragraph
+        "    double quotes         '    single quotes
+        (    parentheses           [    square brackets
+        {    curly braces          t    HTML/XML tag
+
+    Read them out loud:
+        ciw    change inside word
+        ci"    change inside quotes
+        di(    delete inside parentheses
+        da(    delete around parentheses (brackets go too)
+        yip    yank inside paragraph
+
+    This is the single most useful thing in Vim. Take your time today.
+
+------------------------------------------------------------------------------
+TASK 1 - ciw
+    Put the cursor ANYWHERE on the wrong word (the middle is fine).
+    Press  ciw,  type the right word, Esc.
+
+--> The capital of Nepal is Pokhara.              (Kathmandu)
+--> There are eleven months in a year.            (twelve)
+
+TASK 2 - ci"
+    Put the cursor anywhere between the quotes. Press  ci"  and type a new
+    value. Esc. You never need to select the old text.
+
+--> name = "change this whole string"
+--> message = "and this one as well, however long it is"
+
+    Bonus: with the cursor at the START of the line, ci" still works.
+    Vim looks ahead for the next pair of quotes on the line.
+
+TASK 3 - di( and da(
+    Line 1: cursor inside the brackets, press  di(   -> print()
+    Line 2: cursor inside the brackets, press  da(   -> print
+
+--> print("remove the argument only")
+--> print("remove argument and brackets")
+
+TASK 4 - Other brackets
+    Empty each container with one command. Cursor anywhere inside.
+
+--> items = [1, 2, 3, 4, 5]
+--> config = {"debug": True, "port": 8080}
+--> result = compute(alpha, beta, gamma)
+
+    Keys, top to bottom:   di[    di{    di(
+
+TASK 5 - Replace function arguments
+    Change the arguments to:  x, y
+
+--> total = add(first_number, second_number)
+
+    Key:  ci(
+
+TASK 6 - Words: iw versus aw
+    Line 1: cursor on "extra", press  diw.  Two spaces are left behind.
+    Line 2: cursor on "extra", press  daw.  The space goes too. Cleaner.
+
+--> remove the extra word here
+--> remove the extra word here
+
+TASK 7 - Paragraphs
+    Put the cursor anywhere in the paragraph below. Press  dip.
+    Undo with u. Now press  yip,  go to the end of the file with G,
+    and paste with p.
+
+    This is a short paragraph.
+    It has three lines.
+    A blank line ends it.
+
+TASK 8 - Tags
+    Cursor anywhere inside the tag. Press  cit  and type a new title.
+
+--> <title>Old page title</title>
+
+------------------------------------------------------------------------------
+TODAY'S KEYS
+    {d|c|y} i {object}     inside:  ciw  ci"  di(  yip  cit
+    {d|c|y} a {object}     around:  daw  da"  da(  dap
+
+CHECK YOURSELF  (cursor must NOT be at the start of the target)
+    [ ] Change the URL inside the quotes to  https://neovim.io
+    [ ] Empty the list.
+    [ ] Change the word "slow" to "fast".
+    [ ] Delete the function call's arguments but keep the brackets.
+
+--> url = "http://example.com/some/long/path"
+--> tags = ["a", "b", "c"]
+--> Neovim makes me slow.
+--> send_email(to, subject, body, attachments)
+
+------------------------------------------------------------------------------
+TMUX MINUTE 4 - Windows                                            (3 min)
+    A WINDOW is a full-screen tab inside your session. Use one for
+    editing and another for running things. They are listed in the
+    green bar; the current one has a  *  next to it.
+
+    1. Ctrl-b c      create a new window (number 1). It is a plain shell.
+    2. Ctrl-b ,      rename it: delete the old name, type  run  Enter.
+    3. Ctrl-b p      previous window: back to Neovim (window 0).
+    4. Ctrl-b n      next window.     Ctrl-b 0  /  Ctrl-b 1  go by number.
+    5. In the "run" window type  exit.  The window closes.
+
+    New:   Ctrl-b c   new window      Ctrl-b n / p   next / previous
+           Ctrl-b 0-9 by number       Ctrl-b ,       rename
+
+vim: set nospell:

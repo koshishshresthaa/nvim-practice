@@ -1,0 +1,10 @@
+[
+  { "name": "apple", "price": 0.5, "stock": 120, "category": "fruit" },
+  { "name": "banana", "price": 0.25, "stock": 80, "category": "fruit" },
+  { "name": "mango", "price": 1.75, "stock": 0, "category": "fruit" },
+  { "name": "milk", "price": 1.2, "stock": 30, "category": "dairy" },
+  { "name": "cheese", "price": 4.5, "stock": 12, "category": "dairy" },
+  { "name": "yogurt", "price": 0.9, "stock": 0, "category": "dairy" },
+  { "name": "bread", "price": 2.1, "stock": 25, "category": "bakery" },
+  { "name": "bagel", "price": 0.8, "stock": 40, "category": "bakery" }
+]

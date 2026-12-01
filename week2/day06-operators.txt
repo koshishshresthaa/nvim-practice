@@ -1,0 +1,97 @@
+DAY 6 - OPERATORS AND MOTIONS
+=============================
+Goal: understand the grammar that makes Vim fast.      Time: 20 minutes
+
+THE ONE IDEA
+    A Vim command is a small sentence:
+
+        OPERATOR  +  MOTION
+        (what)       (how far)
+
+    Operators:   d  delete      c  change      y  yank (copy)
+    Motions:     everything from Day 2:  w  b  e  $  0  ^  G  gg  j  k
+
+    So you already know dozens of commands without learning them:
+
+        dw    delete to next word        d$    delete to end of line
+        yw    copy a word                y$    copy to end of line
+        dG    delete to end of file      dgg   delete to start of file
+        d2w   delete two words           dj    delete this line and the next
+
+    "c" (change) = delete AND drop you into Insert mode. It is the operator
+    you will use most.
+
+    Doubling an operator means "the whole line":   dd   yy   cc
+
+------------------------------------------------------------------------------
+TASK 1 - d + motion
+    Lines 1-3: put the cursor on the first letter of the UPPERCASE part.
+    Line 1 use  dw,  line 2 use  d2w,  line 3 use  d$.
+    Line 4: put the cursor on the "b" of "but" and use  d0
+            (the arrow at the start is deleted too, that is fine).
+
+--> Keep this DELETEME and keep this.
+--> Keep this REMOVE TWOWORDS and keep this.
+--> Keep this part, DELETE EVERYTHING TO THE END
+--> DELETE BACK TO THE START but keep this.
+
+TASK 2 - c + motion
+    Put the cursor on the first letter of the wrong word, press  cw,
+    type the right word, press Esc.
+
+--> The sky is green.                 (blue)
+--> Two plus two is seven.            (four)
+--> My favourite editor is Notepad.   (Neovim)
+
+TASK 3 - Change the rest of a line
+    c$  changes from the cursor to the end of the line.
+    C   is a shortcut for the same thing.
+    Put the cursor on the first letter after the  =  and replace the value.
+
+--> timeout = 30 seconds maybe more        (make it:  timeout = 60)
+--> name = "placeholder text here"         (make it:  name = "nvim")
+
+TASK 4 - Change a whole line
+    cc  empties the line and puts you in Insert mode.
+    Replace each line below with a sentence of your own.
+
+--> This entire line is wrong.
+--> So is this one.
+
+TASK 5 - y + motion, then paste
+    Put the cursor on the first letter of "important", press  yw.
+    Go to the end of the second line and press  p.
+
+--> Copy the word important from here.
+--> Paste it at the end of this line:
+
+TASK 6 - Translate into keys
+    Write the keys after each arrow (use A to append your answer).
+    Then try each one on the scratch text at the bottom.
+
+--> delete three words:
+--> change to the end of the line:
+--> copy the whole line:
+--> delete from here to the end of the file:
+--> change two words:
+
+    scratch: one two three four five six seven eight nine ten
+    scratch: one two three four five six seven eight nine ten
+    scratch: one two three four five six seven eight nine ten
+
+    Answers:  d3w   c$ (or C)   yy   dG   c2w
+
+------------------------------------------------------------------------------
+TODAY'S KEYS
+    d c y  +  w b e $ 0 ^ G gg j k    any operator with any motion
+    cw   c$ / C   cc                  the "change" family
+    dd   yy   cc                      doubled operator = whole line
+
+CHECK YOURSELF
+    [ ] On the line below, change "old" to "new" with cw.
+    [ ] Delete from "DELETE" to the end of the line with one command.
+    [ ] Copy the line and paste it twice.
+
+--> the old value stays, DELETE all of this
+
+vim: set nospell:

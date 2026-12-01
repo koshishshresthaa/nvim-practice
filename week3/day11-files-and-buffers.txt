@@ -1,0 +1,95 @@
+DAY 11 - FINDING FILES AND SWITCHING BUFFERS
+============================================
+Goal: open any file in the project in two seconds.     Time: 20 minutes
+
+FROM THIS WEEK: start Neovim from the project folder, with no file name.
+
+    cd ~/nvim-practice
+    nvim
+
+You get the LazyVim dashboard. From here you open everything by searching.
+Keep this lesson open in a second terminal tab, or open it first with
+Space Space and come back to it with Shift-h.
+
+THE ONE IDEA
+    VS Code has tabs you click. Neovim has BUFFERS: every file you opened
+    stays loaded, and you jump between them by name. You almost never
+    browse a folder tree.
+
+    "Space" below is the space bar, your leader key. Press it in Normal
+    mode and WAIT one second: a menu (which-key) shows what comes next.
+
+------------------------------------------------------------------------------
+TASK 1 - Read the menu
+    Press  Space  and wait. Read the groups:  f = file/find,  s = search,
+    g = git,  c = code,  b = buffer,  w = windows,  u = ui toggles.
+    Press  f  and read the next level. Press Esc to cancel.
+    You never have to memorise leader keys. You can always look.
+
+TASK 2 - Find a file              (VS Code: Ctrl+P)
+    1. Press  Space Space.
+    2. Type   pric     The list narrows as you type (fuzzy matching).
+    3. Ctrl-j / Ctrl-k move down / up in the list.
+    4. Enter opens playground/pricing.py.
+
+TASK 3 - Open three more
+    Use  Space Space  each time to open:
+        playground/inventory.py      (try typing just:  inv)
+        playground/report.py         (try:  rep)
+        playground/data/items.json   (try:  items)
+    Fuzzy means letters only need to be in order:  "plmain"  finds
+    playground/main.py.
+
+TASK 4 - Switch between open files
+    Look at the top of the screen: the open buffers are listed like tabs.
+
+        Shift-l     next buffer (to the right)
+        Shift-h     previous buffer (to the left)
+
+    Walk through all of them, both directions.
+
+TASK 5 - Jump straight to one
+        Space ,     list of open buffers, type to filter, Enter to go
+        Space b b   toggle between the last two files (very handy)
+
+    1. Space ,  type  inv  Enter.
+    2. Space ,  type  main  ... it is not open, so it is not listed.
+       Cancel with Esc Esc (first Esc leaves the search box, second closes).
+    3. Press  Space b b  five times. You bounce between two files.
+
+TASK 6 - Close buffers
+        Space b d   close the current buffer
+        Space b o   close all OTHER buffers
+
+    1. Go to items.json and press  Space b d.
+    2. Go to pricing.py and press  Space b o.  Only pricing.py is left.
+
+TASK 7 - Recent files
+        Space f r   files you opened recently (survives restarts)
+
+    1. Quit Neovim completely:  Space q q
+    2. Start it again:  nvim
+    3. Press  Space f r  and reopen report.py.
+
+TASK 8 - New file
+        Space f n   new empty buffer
+    1. Press  Space f n,  type a line of text.
+    2. Save it with a name:   :w playground/notes.txt
+    3. Find it again with Space Space.
+
+------------------------------------------------------------------------------
+TODAY'S KEYS
+    Space Space        find file            Space f r     recent files
+    Shift-h Shift-l    previous / next buffer
+    Space ,            pick an open buffer  Space b b     last buffer
+    Space b d          close buffer         Space b o     close others
+    Space f n          new file             Space q q     quit Neovim
+    In any picker:     Ctrl-j/Ctrl-k move, Enter open, Esc Esc cancel
+
+CHECK YOURSELF
+    [ ] From the dashboard, open test_pricing.py typing at most 5 letters.
+    [ ] Open main.py, then flip between the two with one shortcut.
+    [ ] Close everything except main.py.
+    [ ] Come back to this lesson without typing its full name.
+
+vim: set nospell:

@@ -1,0 +1,113 @@
+DAY 2 - MOVING AROUND
+=====================
+Goal: reach any spot in a file without arrow keys.     Time: 20 minutes
+
+Everything today happens in NORMAL mode. You will not type any text.
+
+------------------------------------------------------------------------------
+PART 1 - One step at a time
+
+        k
+      h   l          h left   j down   k up   l right
+        j
+
+TASK 1  Walk the maze. Start on S, reach E, touching only the dots.
+
+    S . . . . .
+              .
+      . . . . .
+      .
+      . . . . E
+
+------------------------------------------------------------------------------
+PART 2 - By word
+
+    w    start of the next word
+    b    back to the start of the previous word
+    e    end of the word
+
+TASK 2  Put the cursor at the start of the line below. Press  w  until you
+        reach the last word. Count the presses. Then go back with  b.
+
+--> the quick brown fox jumps over the lazy dog
+
+TASK 3  Counts. A number before a command repeats it.
+        From the start of the line above, press  3w.  You land on "fox".
+        Press  2b.  You land on "quick".
+        Try  5l  and  2j  and  2k  too.
+
+------------------------------------------------------------------------------
+PART 3 - Line ends
+
+    0    very start of the line
+    ^    first non-blank character
+    $    end of the line
+
+TASK 4  On the indented line below, press  $  then  0  then  ^.
+        Notice the difference between 0 and ^.
+
+-->         indented line with some words in it
+
+------------------------------------------------------------------------------
+PART 4 - Around the file
+
+    gg       first line of the file
+    G        last line of the file
+    12G      line 12  (any number)
+    Ctrl-d   half a page down         Ctrl-u   half a page up
+    zz       put the current line in the middle of the screen
+
+TASK 5  Press  G.  Then  gg.  Then  60G  (look at the line numbers on the
+        left to confirm).  Press  zz.
+
+TASK 6  Line numbers in LazyVim are RELATIVE: the current line shows its
+        real number, the others show their distance from you.
+        Find the line with the STAR below. Read the number next to it,
+        say it is 7, and press  7j  to jump there in one move.
+
+    line a
+    line b
+    line c
+    line d  * STAR *
+    line e
+    line f
+
+TASK 7  Treasure hunt. Use the fastest move you know for each step.
+        1. Go to the first line of the file.
+        2. Go to the last line.
+        3. Go to line 22.
+        4. Go to the end of that line.
+        5. Go back three words.
+        6. Go to the word "STAR" using a relative jump (number + j or k).
+
+------------------------------------------------------------------------------
+TODAY'S KEYS
+    h j k l        left, down, up, right
+    w  b  e        next word, previous word, end of word
+    0  ^  $        start, first character, end of line
+    gg  G  {n}G    top, bottom, line n
+    Ctrl-d Ctrl-u  half page down / up
+    {n}{move}      repeat a move n times, e.g. 4w, 10j
+
+CHECK YOURSELF
+    [ ] Go to line 40 and then to the end of that line.
+    [ ] From anywhere, reach the top of the file in two key presses.
+    [ ] Move 4 words forward with three key presses or fewer.
+    [ ] Quit without saving (you changed nothing today):  :q
+
+------------------------------------------------------------------------------
+TMUX MINUTE 1 - A workspace that survives              (3 min, see TMUX.txt)
+    tmux keeps your terminal alive in the background. Every tmux key
+    starts with the PREFIX: press Ctrl-b, let go, then press the key.
+
+    1. Quit Neovim (:q). In the shell run:    ./practice tmux
+       Neovim opens on the left with your next lesson, a shell on the
+       right. The green bar at the bottom means you are inside tmux.
+    2. Press  Ctrl-b  then  d.  You are "detached": back in the plain
+       shell, but Neovim is still running in the background.
+    3. Run  ./practice tmux  again. Everything is where you left it.
+
+    New:   ./practice tmux   start or return        Ctrl-b d   detach
+    From now on, start every practice session with  ./practice tmux
+
+vim: set nospell:

@@ -1,0 +1,106 @@
+DAY 14 - SPLITS AND THE BUILT-IN TERMINAL
+=========================================
+Goal: see two files at once and run code without leaving.  Time: 20 minutes
+
+Start:   cd ~/nvim-practice && nvim
+
+PART 1 - WINDOWS (SPLITS)
+
+    Space |        split to the right          (VS Code: Ctrl+\)
+    Space -        split below
+    Ctrl-h         go to the window on the left
+    Ctrl-l         go to the window on the right
+    Ctrl-j         go to the window below
+    Ctrl-k         go to the window above
+    Space w d      close the current window (the file stays open as buffer)
+    Space w m      zoom the current window to full size, and back
+    Ctrl-arrows    resize the current window
+
+    A window is just a VIEW. Closing a window never loses a file.
+
+TASK 1  Open playground/report.py. Press  Space |
+        You see report.py twice. In the right window press  Space Space
+        and open pricing.py. Now you have both side by side.
+
+TASK 2  Jump left with Ctrl-h and right with Ctrl-l, ten times.
+
+TASK 3  In the right window press  Space -  and open
+        tests/test_pricing.py there. You now have three windows.
+        Visit all three using only Ctrl-h/j/k/l.
+
+TASK 4  Go to the report.py window. Press  Space w m  to zoom it.
+        Press  Space w m  again to restore the layout.
+
+TASK 5  Close the two extra windows with  Space w d  until only one is
+        left. Check with  Space ,  that all three files are still open.
+
+------------------------------------------------------------------------------
+PART 2 - THE TERMINAL
+
+    Ctrl-/         open / hide a terminal at the bottom
+                   (it keeps running while hidden)
+
+    Inside the terminal you are in TERMINAL mode: keys go to the shell.
+        Ctrl-/         hide it and go back to your code
+        Esc Esc        switch to Normal mode INSIDE the terminal, so you
+                       can scroll (Ctrl-u), search (/) and copy (yy) its
+                       output. Press  i  to type commands again.
+
+TASK 6  Press  Ctrl-/.  Run:
+
+            python3 playground/main.py
+
+        You see the stock report. Press  Ctrl-/  to hide the terminal.
+
+TASK 7  Edit, run, repeat. This is your main loop from now on.
+        1. Open playground/main.py.
+        2. Change  "fruit"  to  "bakery"  (cursor in the quotes, ci").
+        3. Save with :w
+        4. Ctrl-/  then press the Up arrow and Enter to rerun.
+        5. Ctrl-/  to hide. Undo your change with  u  and save.
+
+TASK 8  Run the tests:
+
+            Ctrl-/
+            cd playground && python3 -m unittest discover tests
+
+        You should see "OK". Then:   cd ..
+
+TASK 9  Copy from the terminal. With the terminal open press  Esc Esc.
+        Move up with k onto a line of output, press  yy.
+        Press  i  to return to the prompt, then Ctrl-/ to hide.
+        In any file, press  p.  The line is pasted.
+
+------------------------------------------------------------------------------
+TODAY'S KEYS
+    Space |  Space -      split right / below
+    Ctrl-h/j/k/l          move between windows
+    Space w d             close window        Space w m    zoom window
+    Ctrl-/                toggle terminal     Esc Esc      terminal Normal mode
+
+CHECK YOURSELF
+    [ ] Show inventory.py on the left and items.json on the right.
+    [ ] Zoom the left window, then restore.
+    [ ] Run main.py in the terminal without touching the mouse.
+    [ ] Close the right window and hide the terminal.
+
+------------------------------------------------------------------------------
+TMUX MINUTE 7 - Which split when?                                  (3 min)
+    You now have three ways to see two things at once:
+
+    Neovim window (Space |)      two FILES side by side.
+                                 Move with Ctrl-h / Ctrl-l.
+    Neovim terminal (Ctrl-/)     one QUICK command, then hide it again.
+    tmux pane (Ctrl-b %)         a PROGRAM that keeps running next to the
+                                 editor: Claude Code, a server, a test
+                                 watcher. Move with Ctrl-b arrow.
+    tmux window (Ctrl-b c)       a separate task you switch to completely.
+
+    Ctrl-h / Ctrl-l stop at the edge of Neovim. To reach the tmux pane
+    beside it you need  Ctrl-b arrow.
+
+    1. Make a Neovim split with two files, hop between them (Ctrl-h/l).
+    2. Hop to the tmux shell pane (Ctrl-b Right) and back (Ctrl-b Left).
+    3. Run main.py once in each: the Neovim terminal, then the tmux pane.
+
+vim: set nospell:

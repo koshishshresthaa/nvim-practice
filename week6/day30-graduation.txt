@@ -1,0 +1,93 @@
+DAY 30 - GRADUATION
+===================
+Goal: confirm the switch and decide what to learn next.   Time: 20 minutes
+
+PART 1 - THE CHECKLIST
+    Tick with  rx.  Be honest: "yes, without looking it up".
+
+    Editing
+    [ ] I stay in Normal mode unless I am typing text.
+    [ ] I use ciw / ci" / di( without thinking.
+    [ ] I repeat edits with . instead of redoing them.
+    [ ] I can record and replay a macro.
+    [ ] I can search and replace in a file and in a selection.
+
+    Navigating
+    [ ] I open files with Space Space, not the explorer.
+    [ ] I use gd and Ctrl-o to move through code.
+    [ ] I can find any text in the project (Space /).
+    [ ] I can jump to anything on screen with s.
+
+    IDE
+    [ ] I can rename a symbol, read an error, apply a quick fix.
+    [ ] I can split windows and run code in the built-in terminal.
+    [ ] When I forget a key, I find it with Space s k.
+
+    Git and workflow
+    [ ] I stage, commit, branch, stash and amend in lazygit.
+    [ ] I review changes hunk by hunk with ]h and Space g h p.
+    [ ] I review Claude Code's work in Neovim before committing.
+    [ ] My workspace lives in a tmux session.
+
+    14 or more ticks: you have switched. Uninstalling VS Code is optional;
+    not opening it is what counts.
+    Fewer: redo the lessons for the unticked lines. They are short.
+
+------------------------------------------------------------------------------
+PART 2 - MAKE NEOVIM THE DEFAULT EVERYWHERE
+
+TASK 1  Tell your shell and git to use Neovim. Add to ~/.bashrc:
+
+            export EDITOR=nvim
+            export VISUAL=nvim
+            alias vim=nvim
+
+        Then run in a terminal:
+
+            git config --global core.editor nvim
+
+        From now on  git commit  (without -m) opens Neovim.
+
+TASK 2  Do one full working day without opening VS Code. Keep
+        PROGRESS.txt open in a buffer and note every obstacle.
+
+------------------------------------------------------------------------------
+PART 3 - WHAT TO LEARN NEXT  (one per week, in this order)
+
+    1. Debugger
+       :LazyExtras, enable  dap.core.  Then:
+           Space d b   toggle breakpoint       Space d c   start / continue
+           Space d i   step into               Space d o   step over
+           Space d u   show / hide the debug panels
+
+    2. Test runner
+       :LazyExtras, enable  test.core.  Then:
+           Space t r   run the nearest test    Space t t   run the file
+           Space t s   summary panel           Space t o   show output
+
+    3. Claude Code integration
+       :LazyExtras, enable  ai.claudecode.  Press  Space a  to see its keys.
+
+    4. More text objects by surrounding
+       :LazyExtras, enable  coding.mini-surround.
+           gsa iw "    add quotes around a word
+           gsd "       delete surrounding quotes
+           gsr " '     replace double quotes with single
+
+    5. Deeper Vim, a little every week
+           :help user-manual       the official book, chapter by chapter
+           :Tutor                  redo it once, it will take 10 minutes
+           Space s h               search the help for anything
+
+------------------------------------------------------------------------------
+PART 4 - KEEPING THE SKILL
+
+    * When something takes more than a few seconds, stop and ask:
+      "what is the Vim way?" Look it up once (Space s k, Space s h).
+    * Learn ONE new command per week and force yourself to use it.
+    * Keep CHEATSHEET.txt in a split during your first month.
+    * Redo Day 20 and Day 29 in a month. Time yourself.
+
+    Well done.
+
+vim: set nospell:

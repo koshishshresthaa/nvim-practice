@@ -1,0 +1,113 @@
+TMUX QUICK START
+================
+Goal: run Neovim and Claude Code side by side in one terminal window that
+survives being closed.                                  Time: 10 minutes
+
+Read this once, today. After that, tmux is practised in small "TMUX MINUTE"
+sections at the end of the daily lessons (see the table at the bottom).
+
+WHAT TMUX IS
+    A program that runs INSIDE your terminal and gives you:
+
+        sessions   a workspace that keeps running in the background
+        windows    like browser tabs inside a session
+        panes      splits inside a window
+
+    You know you are inside tmux when there is a green bar at the bottom.
+
+THE ONE RULE
+    Every tmux key starts with the PREFIX:
+
+        press  Ctrl-b,  let go,  then press the key
+
+    "Ctrl-b d" below means: Ctrl-b, release, d.  It is two steps, not a
+    chord. If nothing happens, you were probably too slow or still holding
+    Ctrl. Just do it again.
+
+------------------------------------------------------------------------------
+THE ESSENTIAL EIGHT  (this is all you need for the first two weeks)
+
+    ./practice tmux      start (or return to) your practice workspace
+    Ctrl-b d             detach: leave tmux, everything keeps running
+    Ctrl-b arrow         move to the pane in that direction
+    Ctrl-b z             zoom the current pane to full screen, and back
+    Ctrl-b %             split into left and right
+    Ctrl-b x             close the current pane (asks y/n)
+    Ctrl-b c             new window          Ctrl-b n / p   next / previous
+    Ctrl-b [             scroll back through output, q to leave
+
+------------------------------------------------------------------------------
+TASK 1 - Start the workspace
+    1. Quit Neovim if it is open (:q). In the shell run:
+
+            cd ~/nvim-practice
+            ./practice tmux
+
+    2. You now have Neovim on the left with your next lesson, and a shell
+       on the right. That right pane is where Claude Code will live.
+
+TASK 2 - Move between the panes
+    1. Press  Ctrl-b  then  Right arrow.  The cursor is in the shell.
+    2. Type  ls  Enter.
+    3. Press  Ctrl-b  then  Left arrow.  You are back in Neovim.
+    Do it five times. (Clicking a pane also works, but use the keys.)
+
+TASK 3 - Zoom
+    1. In the Neovim pane press  Ctrl-b z.  Neovim fills the window.
+    2. Press  Ctrl-b z  again. The shell is back.
+    Zoom in whenever you do a lesson, zoom out when you need the shell.
+
+TASK 4 - Detach and come back
+    1. Press  Ctrl-b d.  You are in the plain shell. The green bar is gone.
+    2. Run  tmux ls.  It lists the session "practice", still alive.
+    3. Run  ./practice tmux  again. Everything is where you left it,
+       cursor position included.
+    4. Now the real test: detach, CLOSE the whole terminal window, open a
+       new one, and run  cd ~/nvim-practice && ./practice tmux
+
+TASK 5 - Start Claude Code in the right pane
+    1. Ctrl-b Right arrow.
+    2. Type  claude  Enter.
+    3. Ctrl-b Left arrow to return to Neovim.
+    From now on this is your daily screen.
+
+------------------------------------------------------------------------------
+THINGS THAT CONFUSE EVERYONE
+
+    "My keys do nothing in Neovim"
+        You probably pressed Ctrl-b by accident, so tmux is waiting for a
+        key. Press Esc and carry on.
+
+    "Ctrl-h and Ctrl-l do not move to the other pane"
+        Those move between NEOVIM windows only. tmux panes need
+        Ctrl-b arrow. (Day 14 explains which split to use when.)
+
+    "I am lost / the layout is a mess"
+        Ctrl-b d  to detach, then  tmux kill-session -t practice  and
+        ./practice tmux  gives you a fresh workspace. Unsaved text in
+        Neovim would be lost, so save first (:w).
+
+    "exit" in a pane
+        Typing  exit  in a shell pane closes that pane. Closing the last
+        pane ends the session.
+
+    Copying text with the mouse
+        Hold Shift while dragging to select like a normal terminal, then
+        Ctrl+Shift+C to copy to the Windows clipboard.
+
+------------------------------------------------------------------------------
+WHERE TMUX IS PRACTISED IN THE COURSE
+
+    Day 2    Minute 1   start the workspace, detach, attach
+    Day 3    Minute 2   move between panes, zoom
+    Day 5    Minute 3   split and close panes + review
+    Day 7    Minute 4   windows
+    Day 9    Minute 5   scrolling back and searching output
+    Day 12   Minute 6   top/bottom splits, resizing, layouts
+    Day 14   Minute 7   Neovim splits or tmux panes: which one when
+    Day 17   Minute 8   copying text out of a pane
+    Day 19   Lesson     Neovim and Claude Code side by side
+    Day 22   Minute 9   one session per project
+    Day 28   Lesson     review, extra keys, and your own tmux config
+
+vim: set nospell:

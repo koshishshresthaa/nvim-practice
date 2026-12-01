@@ -1,0 +1,90 @@
+DAY 5 - WEEK 1 REVIEW CHALLENGE
+===============================
+Goal: use everything from Days 1-4 without looking it up.   Time: 20 minutes
+
+No new keys today. If you forget one, open CHEATSHEET.txt afterwards,
+not during. Struggling to remember is how it gets stored.
+
+------------------------------------------------------------------------------
+CHALLENGE 1 - Fix the recipe
+    The text between the lines has 8 problems. Fix them all.
+
+        * 2 typos                      (use r or x)
+        * 1 line that does not belong  (dd)
+        * 1 duplicated line            (dd)
+        * steps 3 and 4 are swapped    (ddp)
+        * 1 missing step number        (I)
+        * 1 unfinished sentence        (A)  add:  for five minutes.
+        * 1 extra word in UPPERCASE    (dw)
+
+    ----------------------------------------------------------------
+    Pancakes
+    1. Mix flour, eggs and mikk in a bowl.
+    2. Heat a pan with a little butter.
+    4. Flip it when bubbles appear.
+    3. Pour some batter into the pan.
+    Remember to renew the car insurance.
+    5. Serve with honney.
+    5. Serve with honney.
+    Let the leftover batter rest
+    7. Wash the PURPLE pan.
+    ----------------------------------------------------------------
+
+    Expected result:
+
+    Pancakes
+    1. Mix flour, eggs and milk in a bowl.
+    2. Heat a pan with a little butter.
+    3. Pour some batter into the pan.
+    4. Flip it when bubbles appear.
+    5. Serve with honey.
+    6. Let the leftover batter rest for five minutes.
+    7. Wash the pan.
+
+------------------------------------------------------------------------------
+CHALLENGE 2 - Speed run
+    Do each one with the fewest key presses you can. Target in brackets.
+
+    a) Go to the last line of this file.                        [1]
+    b) Go to the first line.                                    [2]
+    c) Go to line 30.                                           [3]
+    d) Copy line 30 and paste it directly below.                [3]
+    e) Undo that.                                               [1]
+    f) Add a blank line above the current line and type "hi".   [4 + Esc]
+    g) Delete that line again.                                  [2]
+
+------------------------------------------------------------------------------
+CHALLENGE 3 - Write from scratch
+    Below the arrow, write a 4-line note about what you found hardest this
+    week. Use  o  for every new line. Then move your last line to the top
+    using  dd  and  P.
+
+-->
+
+------------------------------------------------------------------------------
+CHALLENGE 4 - Do something real
+    Close this file (:wq) and edit one real file with Neovim today. Ideas:
+
+        nvim ~/.bashrc          add a comment line at the bottom
+        nvim ~/notes.txt        write tomorrow's to-do list
+
+WEEKEND HOMEWORK
+    Start Neovim and type   :Tutor   Enter.
+    It is the official 30-minute tutorial and will feel easy now.
+
+------------------------------------------------------------------------------
+TMUX MINUTE 3 - Split, close, review                               (4 min)
+    New:   Ctrl-b %   split left / right        Ctrl-b x   close pane (y)
+
+    1. Go to the shell pane. Press  Ctrl-b %.  You now have three panes.
+    2. Run  date  in the new pane.
+    3. Press  Ctrl-b x  and confirm with  y.  The pane is gone.
+       (Typing  exit  in a shell pane closes it too.)
+
+    Review, from memory:
+    [ ] Detach, then come back.
+    [ ] Go to the shell pane and back to Neovim.
+    [ ] Zoom Neovim, unzoom.
+    [ ] Split, then close the new pane.
+
+vim: set nospell:

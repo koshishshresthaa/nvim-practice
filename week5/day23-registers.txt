@@ -1,0 +1,111 @@
+DAY 23 - REGISTERS AND THE CLIPBOARD
+====================================
+Goal: stop losing what you copied.                     Time: 20 minutes
+
+THE PROBLEM
+    You copy a word, delete something else, paste... and get the deleted
+    text instead. That is because EVERY delete is also a copy.
+
+THE ONE IDEA
+    Vim has many clipboards, called REGISTERS. You pick one by typing
+    "  and a letter BEFORE the command.
+
+        "ayy     copy this line into register a
+        "ap      paste from register a
+        "0p      paste the last thing you YANKED (deletes never touch 0)
+        "_dd     delete into the "black hole": nothing is overwritten
+        "+y      copy to the system clipboard (Windows)
+        "+p      paste from the system clipboard
+        :reg     show what every register holds
+        Ctrl-r a    in INSERT mode: paste register a while typing
+
+    In your setup the normal y and p already use the Windows clipboard,
+    so copying between Neovim and Windows apps simply works.
+
+------------------------------------------------------------------------------
+TASK 1 - See the problem
+    1. yiw on the word GOOD.
+    2. dd on the "junk" line.
+    3. Go to the end of the last line and press  p.  You pasted junk.
+    4. Undo (u). Now press  "0p.  You get GOOD.
+
+--> Copy the word GOOD from this line.
+--> junk line to delete
+--> Paste here:
+
+TASK 2 - Avoid the problem
+    1. yiw on the word KEEP.
+    2. Delete the line "throw me away" with  "_dd  (black hole).
+    3. Go to the end of the last line and press plain  p.  You get KEEP.
+
+--> Copy the word KEEP from this line.
+--> throw me away
+--> Paste here:
+
+TASK 3 - Replace a word with what you copied
+    1. yiw on  correct.
+    2. Go to each  wrong,  press  viw  then  p.
+       (Pasting over a selection replaces it.)
+       For the second one use  viw  then  "0p,  because the first paste
+       put "wrong" into the default register.
+
+--> The correct word.
+--> This is wrong and this is wrong too.
+
+TASK 4 - Named registers: collect several things
+    1. On line 1 press  "ayy.   On line 2  "byy.   On line 3  "cyy.
+    2. Go below "Order" and paste them reversed:  "cp  "bp  "ap
+    3. Type  :reg  Enter to see a, b and c listed. Press q or Enter.
+
+--> first
+--> second
+--> third
+    Order:
+
+TASK 5 - Append to a register
+    A CAPITAL letter appends instead of replacing.
+    1. "ayy on "alpha".   2. "Ayy on "beta".   3. "Ayy on "gamma".
+    4. Below, press  "ap.  All three lines come out together.
+
+--> alpha
+--> beta
+--> gamma
+
+TASK 6 - Paste while typing
+    1. yiw on the word  variable_with_a_long_name.
+    2. On the second line press  A,  type a space and   print(
+       then press  Ctrl-r  then  0.  The word appears without leaving
+       Insert mode.
+
+--> variable_with_a_long_name = 5
+--> Complete me:
+
+TASK 7 - Windows clipboard
+    1. Copy any sentence in a Windows app (browser, Teams) with Ctrl+C.
+    2. Here, press  p  below the arrow.
+    3. yy this line, switch to a Windows app and press Ctrl+V.
+
+-->
+
+TASK 8 - The yank history picker
+    Press  Space s "  to open the register picker, with previews.
+    Enter pastes the selected entry.
+
+------------------------------------------------------------------------------
+TODAY'S KEYS
+    "{a-z}{command}      use a named register:  "ayy  "ap
+    "{A-Z}{command}      append to it
+    "0p                  last yank             "_d    delete, keep registers
+    :reg                 list registers        Ctrl-r {reg}   paste in Insert
+    viw p                replace a word with the copied text
+
+CHECK YOURSELF
+    [ ] Copy the word NEW, then replace both OLD words with it without
+        retyping it.
+    [ ] Copy three separate lines into one register and paste them once.
+    [ ] Delete a line without changing what p will paste.
+
+--> NEW
+--> This is OLD and that is OLD.
+
+vim: set nospell:

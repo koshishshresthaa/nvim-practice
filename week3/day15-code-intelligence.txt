@@ -1,0 +1,100 @@
+DAY 15 - CODE INTELLIGENCE
+==========================
+Goal: navigate and refactor code like in VS Code.      Time: 25 minutes
+
+Start:   cd ~/nvim-practice && nvim     then open playground/report.py
+
+Everything today comes from the Python language server (the same engine
+VS Code uses). It starts a few seconds after you open a Python file.
+
+    gd           go to definition            (VS Code: F12)
+    gr           list references             (VS Code: Shift+F12)
+    K            hover documentation
+    Ctrl-o       jump BACK to where you were
+    Ctrl-i       jump forward again
+    Space c r    rename symbol everywhere    (VS Code: F2)
+    Space c a    code actions / quick fixes  (VS Code: Ctrl+.)
+    Space c f    format the file
+    ]d  [d       next / previous problem
+    Space c d    show the problem on this line
+    Space x x    list of all problems
+
+------------------------------------------------------------------------------
+TASK 1 - Go to definition and back
+    1. In report.py put the cursor on  apply_tax  (inside price_list).
+    2. Press  gd.  You are now in pricing.py, on the function.
+    3. Press  Ctrl-o.  You are back in report.py.
+    4. Press  Ctrl-i.  Forward to pricing.py again. Ctrl-o to return.
+
+    Ctrl-o is your "back button". It works after any jump.
+
+TASK 2 - Chain of jumps
+    1. In report.py: cursor on  available_items,  gd.
+    2. In inventory.py: cursor on  is_available,  gd.
+    3. Press Ctrl-o twice to walk all the way back.
+
+TASK 3 - Hover
+    Cursor on  apply_tax.  Press  K.  A popup shows the signature and
+    the docstring. Move the cursor to close it.
+
+TASK 4 - References
+    1. Open pricing.py, cursor on the name  apply_tax  in its "def" line.
+    2. Press  gr.  Every use across the project is listed.
+    3. Pick one with Enter. Ctrl-o to come back.
+
+TASK 5 - Rename a symbol
+    1. In pricing.py, cursor on  line_total.
+    2. Press  Space c r.  Type  item_total  Enter.
+    3. Check: Space /  item_total.  It changed in pricing.py AND in the
+       test file. Several files are now modified, so save them all:
+            :wa
+    4. Rename it back to  line_total  the same way, and  :wa  again.
+
+TASK 6 - Problems (diagnostics)
+    1. Open playground/main.py. On a new line inside main() type:
+            total = undefined_name + 1
+    2. Press Esc. After a moment the line is underlined.
+    3. Press  Space c d  to read the message.
+    4. Go to the top (gg) and press  ]d  to jump to the problem.
+    5. Press  Space x x  to see the list of all problems. Close it with
+       Space x x  again.
+    6. Delete the broken line (dd). The warning disappears.
+
+TASK 7 - Completion
+    1. In main.py, inside main(), open a new line (o) and type:
+            apple.
+       A menu appears after the dot with the attributes of Item.
+    2. Ctrl-n / Ctrl-p move in the menu.  Enter accepts.  Ctrl-e closes it.
+    3. Pick  describe,  finish the line as  print(apple.describe())
+       (it must come after the line that defines apple).
+    4. Save, run with Ctrl-/ and  python3 playground/main.py
+    5. Remove the line again and save.
+
+TASK 8 - Format
+    1. In pricing.py, mess up the spacing of one line, for example
+            TAX_RATE     =    0.13
+    2. Press  Space c f.  The file is tidied.
+       (LazyVim also formats automatically every time you save.)
+
+TASK 9 - Code actions
+    1. In main.py go to the "from pricing import order_total" line and
+       add an unused import:   from pricing import order_total, apply_tax
+    2. Press  Space c a  on that line and look at the offered fixes.
+       Choose the one that removes the unused import, or press Esc and
+       undo with u.
+
+------------------------------------------------------------------------------
+TODAY'S KEYS
+    gd  gr  K               definition, references, hover
+    Ctrl-o  Ctrl-i          back / forward
+    Space c r / c a / c f   rename, code action, format
+    ]d  [d  Space c d       problems           Space x x   problem list
+    Ctrl-n Ctrl-p Enter     completion menu    :wa         save all files
+
+WEEK 3 IS DONE
+    You can now find files, search, split, run, navigate and refactor.
+    That is 90% of what you used VS Code for.
+    Weekend homework: do one real task from your job entirely in Neovim.
+    Write down in PROGRESS.txt every moment you wanted VS Code back.
+
+vim: set nospell:

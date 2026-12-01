@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Neovim Practice</title>
+<style>
+  :root {
+    --bg: #f5f4ef; --surface: #ffffff; --sunken: #efede6; --ink: #1c2330; --muted: #677085;
+    --line: #e2dfd5; --accent: #2c7a57; --accent-ink: #ffffff; --accent-soft: #e2f1e9;
+    --warn: #a86a12; --warn-soft: #fbf0db; --danger: #b3372d; --code-bg: #f3f1ea; --practice: #fff8e1;
+    --shadow: 0 1px 2px rgba(20, 25, 35, .06), 0 4px 14px rgba(20, 25, 35, .05);
+    --mono: ui-monospace, "JetBrains Mono", "Cascadia Code", "SF Mono", Menlo, Consolas, monospace;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #13161b; --surface: #1a1e25; --sunken: #161a20; --ink: #e5e8ee; --muted: #8c96a8;
+      --line: #2a303b; --accent: #6fcf97; --accent-ink: #0f1a14; --accent-soft: #1d3228;
+      --warn: #e2b05a; --warn-soft: #33290f; --danger: #f08a80; --code-bg: #161a20; --practice: #2b2716;
+      --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 6px 18px rgba(0, 0, 0, .25);
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.5 var(--sans); }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  kbd { font: 12px var(--mono); background: var(--sunken); border: 1px solid var(--line); border-bottom-width: 2px;
+        border-radius: 5px; padding: 1px 6px; }
+
+  header { position: sticky; top: 0; z-index: 5; background: var(--surface); border-bottom: 1px solid var(--line);
+           display: flex; align-items: center; gap: 20px; padding: 10px 20px; flex-wrap: wrap; }
+  .brand { font-weight: 700; letter-spacing: -.01em; display: flex; align-items: center; gap: 9px; white-space: nowrap; }
+  .brand i { width: 22px; height: 22px; border-radius: 6px; background: var(--accent); color: var(--accent-ink);
+             display: grid; place-items: center; font: 700 13px var(--mono); font-style: normal; }
+  nav { display: flex; gap: 4px; }
+  nav button { border: 0; background: none; padding: 7px 12px; border-radius: 8px; color: var(--muted); font-weight: 550; }
+  nav button:hover { background: var(--sunken); color: var(--ink); }
+  nav button.on { background: var(--accent-soft); color: var(--accent); }
+  .meter { margin-left: auto; display: flex; align-items: center; gap: 12px; min-width: 240px; }
+  .bar { flex: 1; height: 8px; background: var(--sunken); border-radius: 99px; overflow: hidden; }
+  .bar b { display: block; height: 100%; background: var(--accent); border-radius: 99px; transition: width .3s; }
+  .meter span { font-variant-numeric: tabular-nums; color: var(--muted); font-size: 13px; white-space: nowrap; }
+
+  .shell { display: grid; grid-template-columns: 310px minmax(0, 1fr); min-height: calc(100vh - 54px); }
+  aside { border-right: 1px solid var(--line); padding: 14px 10px 40px; overflow-y: auto; max-height: calc(100vh - 54px);
+          position: sticky; top: 54px; }
+  .wk { margin: 0 0 14px; }
+  .wk h3 { margin: 0; padding: 6px 10px; font-size: 11.5px; letter-spacing: .07em; text-transform: uppercase;
+           color: var(--muted); display: flex; justify-content: space-between; }
+  .ls { display: flex; align-items: center; gap: 9px; width: 100%; text-align: left; border: 0; background: none;
+        padding: 6px 10px; border-radius: 8px; }
+  .ls:hover { background: var(--sunken); }
+  .ls.on { background: var(--accent-soft); }
+  .ls .n { font: 12px var(--mono); color: var(--muted); width: 22px; text-align: right; flex: none; }
+  .ls .t { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .ls.done .t { color: var(--muted); }
+  .tick { width: 18px; height: 18px; flex: none; border-radius: 5px; border: 1.5px solid var(--line); background: var(--surface);
+          display: grid; place-items: center; font-size: 12px; line-height: 1; color: transparent; }
+  .done > .tick, .tick.done { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+  .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--warn); flex: none; }
+
+  main { padding: 26px 34px 80px; min-width: 0; }
+  .wrap { max-width: 900px; }
+  h1 { font-size: 26px; letter-spacing: -.02em; margin: 0 0 4px; }
+  h2 { font-size: 15px; margin: 30px 0 12px; }
+  .sub { color: var(--muted); margin: 0 0 20px; }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); padding: 18px 20px; }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 18px 0; }
+  .stat .v { font-size: 26px; font-weight: 700; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+  .stat .k { color: var(--muted); font-size: 13px; }
+  .next { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; border-color: var(--accent); }
+  .next .info { flex: 1; min-width: 240px; }
+  .eyebrow { font-size: 11.5px; letter-spacing: .07em; text-transform: uppercase; color: var(--accent); font-weight: 650; }
+  .next h3 { margin: 2px 0 2px; font-size: 19px; }
+  .btn { border: 1px solid var(--line); background: var(--surface); padding: 8px 14px; border-radius: 9px; font-weight: 600; }
+  .btn:hover { border-color: var(--muted); }
+  .btn.pri { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+  .btn.ghost { border-color: transparent; color: var(--muted); font-weight: 500; }
+  .btn.ghost:hover { color: var(--danger); }
+  .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+
+  .cmd, kbd, code { font-variant-ligatures: none; }
+  .cmd { display: flex; align-items: center; gap: 10px; background: var(--code-bg); border: 1px solid var(--line);
+         border-radius: 10px; padding: 8px 8px 8px 14px; font: 13px var(--mono); margin: 12px 0; }
+  .cmd code { flex: 1; overflow-x: auto; white-space: nowrap; }
+  .cmd code::before { content: "$ "; color: var(--muted); }
+  .cmd button { border: 1px solid var(--line); background: var(--surface); border-radius: 7px; padding: 4px 10px; font: 12px var(--sans); }
+
+  .grid { display: grid; gap: 8px; }
+  .gw { display: grid; grid-template-columns: 170px repeat(5, 1fr); gap: 8px; align-items: stretch; }
+  .gw .lbl { font-size: 13px; color: var(--muted); align-self: center; }
+  .gw .lbl b { display: block; color: var(--ink); font-weight: 600; }
+  .cell { border: 1px solid var(--line); background: var(--surface); border-radius: 10px; padding: 8px 10px; text-align: left;
+          min-height: 58px; font-size: 12px; color: var(--muted); overflow: hidden; }
+  .cell b { display: block; font: 600 12px var(--mono); color: var(--ink); }
+  .cell:hover { border-color: var(--muted); }
+  .cell.done { background: var(--accent-soft); border-color: transparent; }
+  .cell.done b { color: var(--accent); }
+  .cell.next { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
+  .cell.started { border-color: var(--warn); }
+
+  .routine { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .routine div b { display: block; font-size: 20px; }
+  .routine div span { color: var(--muted); font-size: 13.5px; }
+
+  .lesson-head { display: flex; align-items: flex-start; gap: 16px; flex-wrap: wrap; }
+  .lesson-head .info { flex: 1; min-width: 260px; }
+  .pill { display: inline-block; font-size: 12px; padding: 2px 9px; border-radius: 99px; background: var(--sunken); color: var(--muted); margin-right: 6px; }
+  .pill.ok { background: var(--accent-soft); color: var(--accent); }
+  .pill.warn { background: var(--warn-soft); color: var(--warn); }
+  .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 9px; overflow: hidden; }
+  .seg button { border: 0; background: var(--surface); padding: 6px 12px; color: var(--muted); font-size: 13px; }
+  .seg button.on { background: var(--sunken); color: var(--ink); font-weight: 600; }
+
+  .doc { font: 13.5px/1.62 var(--mono); font-variant-ligatures: none; padding: 18px 0; overflow-x: auto; }
+  .doc > div { white-space: pre; padding: 0 22px; min-height: 1.62em; }
+  .doc .hr { height: 1px; min-height: 0; background: var(--line); margin: 12px 22px; padding: 0; }
+  .doc .task { font-weight: 700; color: var(--accent); margin-top: 6px; }
+  .doc .head { font-weight: 700; letter-spacing: .04em; margin-top: 4px; }
+  .doc .practice { background: var(--practice); border-left: 3px solid var(--warn); padding-left: 19px; }
+  .doc .check { color: var(--muted); }
+  .doc .hit { background: var(--accent-soft); }
+
+  input[type=search] { width: 100%; font: inherit; color: inherit; background: var(--surface); border: 1px solid var(--line);
+                       border-radius: 10px; padding: 10px 14px; outline: none; }
+  input[type=search]:focus { border-color: var(--accent); }
+  .cheats { display: grid; grid-template-columns: 1fr; gap: 12px; margin-top: 14px; }
+  .cheats .card { padding: 0; }
+  .cheats h4 { margin: 0; padding: 12px 18px 0; font-size: 12px; letter-spacing: .07em; color: var(--accent); }
+  .cheats .doc { padding: 8px 0 12px; font-size: 13px; }
+  .cheats .doc > div { padding: 0 18px 0 0; }
+  .chips { display: flex; gap: 6px; flex-wrap: wrap; }
+  .chips button { border: 1px solid var(--line); background: var(--surface); border-radius: 99px; padding: 3px 11px; font: 12px var(--mono); color: var(--muted); }
+  .chips button.on { border-color: var(--accent); color: var(--accent); }
+  .empty { color: var(--muted); padding: 30px 0; text-align: center; }
+  .toast { position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%); background: var(--ink); color: var(--bg);
+           padding: 9px 16px; border-radius: 10px; font-size: 14px; opacity: 0; pointer-events: none; transition: opacity .2s; }
+  .toast.on { opacity: 1; }
+  footer { color: var(--muted); font-size: 12.5px; margin-top: 40px; }
+  @media (max-width: 900px) {
+    .shell { grid-template-columns: 1fr; }
+    aside { position: static; max-height: 260px; border-right: 0; border-bottom: 1px solid var(--line); }
+    main { padding: 20px 16px 60px; }
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    .gw { grid-template-columns: repeat(5, 1fr); }
+    .gw .lbl { grid-column: 1 / -1; }
+    .routine { grid-template-columns: 1fr; }
+    .meter { min-width: 100%; margin-left: 0; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><i>:w</i>Neovim Practice</div>
+  <nav id="nav">
+    <button data-v="overview">Overview</button>
+    <button data-v="lesson">Lesson</button>
+    <button data-v="drill">Daily drill</button>
+    <button data-v="cheats">Cheat sheet</button>
+  </nav>
+  <div class="meter"><div class="bar"><b id="bar"></b></div><span id="count"></span></div>
+</header>
+<div class="shell">
+  <aside id="side"></aside>
+  <main><div class="wrap" id="view"></div></main>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const $ = (s, el = document) => el.querySelector(s);
+const esc = s => s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+let S = null, view = "overview", cur = 1, lessonTab = "original", drillName = null, cheatText = null;
+const cache = {};
+
+async function api(path, body) {
+  const opt = body ? { method: "POST", headers: { "Content-Type": "application/json", "X-Practice": "1" }, body: JSON.stringify(body) } : {};
+  const res = await fetch(path, opt);
+  const data = await res.json();
+  if (!res.ok) throw new Error(data.error || res.statusText);
+  return data;
+}
+function toast(msg) {
+  const t = $("#toast"); t.textContent = msg; t.classList.add("on");
+  clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove("on"), 1800);
+}
+function copy(text) { navigator.clipboard.writeText(text).then(() => toast("Copied. Paste it in your terminal."), () => toast(text)); }
+const cmd = text => `<div class="cmd"><code>${esc(text)}</code><button data-copy="${esc(text)}">Copy</button></div>`;
+const nextLesson = () => S.lessons.find(l => !l.done) || null;
+const byDay = d => S.lessons.find(l => l.day === d);
+
+// Turn a lesson / drill text file into styled lines.
+function doc(text, { skipHead = true, query = "" } = {}) {
+  let lines = text.replace(/\n+$/, "").split("\n").filter(l => !/^vim: set/.test(l));
+  if (skipHead) {
+    lines = lines.slice(2).filter((l, i) => !(i < 3 && /^Goal:|^Time:/.test(l)));
+    while (lines.length && !lines[0].trim()) lines.shift();
+  }
+  while (lines.length && !lines[lines.length - 1].trim()) lines.pop();
+  const q = query.toLowerCase();
+  return `<div class="doc">` + lines.map(l => {
+    if (/^-{20,}$/.test(l)) return `<div class="hr"></div>`;
+    let c = "";
+    if (/^(TASK|PART|CHALLENGE|STEP|DRILL)\s+\w+/.test(l) || /^\s{0,4}R\d\s/.test(l) || /^MISSIONS/.test(l)) c = "task";
+    else if (/^-->/.test(l)) c = "practice";
+    else if (/^[A-Z][A-Z0-9 '\-:,()?.\/+&]{3,}$/.test(l)) c = "head";
+    else if (/^\s*\[[ x]\]/.test(l)) c = "check";
+    if (q && l.toLowerCase().includes(q)) c += " hit";
+    return `<div class="${c}">${esc(l) || " "}</div>`;
+  }).join("") + `</div>`;
+}
+
+function renderChrome() {
+  const done = S.lessons.filter(l => l.done).length;
+  $("#bar").style.width = (100 * done / S.lessons.length) + "%";
+  $("#count").textContent = `${done} / ${S.lessons.length} days` + (S.streak ? ` · ${S.streak}-day streak` : "");
+  document.querySelectorAll("#nav button").forEach(b => b.classList.toggle("on", b.dataset.v === view));
+  const weeks = {};
+  S.lessons.forEach(l => (weeks[l.week] = weeks[l.week] || []).push(l));
+  $("#side").innerHTML = Object.entries(weeks).map(([w, ls]) => `
+    <div class="wk"><h3><span>Week ${w} · ${esc(ls[0].weekTitle)}</span><span>${ls.filter(l => l.done).length}/${ls.length}</span></h3>
+    ${ls.map(l => `<button class="ls ${l.done ? "done" : ""} ${view === "lesson" && l.day === cur ? "on" : ""}" data-day="${l.day}">
+      <span class="tick" data-toggle="${l.day}" title="Mark done">✓</span><span class="n">${l.day}</span>
+      <span class="t">${esc(l.title)}</span>${l.started && !l.done ? `<span class="dot" title="Started"></span>` : ""}</button>`).join("")}
+    </div>`).join("");
+  const on = $("#side .ls.on"); if (on) on.scrollIntoView({ block: "nearest" });
+}
+
+function renderOverview() {
+  const done = S.lessons.filter(l => l.done).length, nx = nextLesson();
+  const weeks = {};
+  S.lessons.forEach(l => (weeks[l.week] = weeks[l.week] || []).push(l));
+  const finish = nx ? `about ${Math.ceil((S.lessons.length - done) / 5)} week${S.lessons.length - done > 5 ? "s" : ""} left` : "course complete";
+  $("#view").innerHTML = `
+    <h1>${done === 0 ? "Welcome. Day 1 starts here." : nx ? "Keep going." : "You finished the course."}</h1>
+    <p class="sub">30 short lessons that take you from your first <kbd>:w</kbd> to working without VS Code. One lesson a day, about 25 minutes.</p>
+    ${nx ? `<div class="card next"><div class="info"><div class="eyebrow">Next up · Week ${nx.week}</div>
+        <h3>Day ${nx.day}: ${esc(nx.title)}</h3><div class="sub" style="margin:0">${esc(nx.goal)}</div>
+        ${cmd(`cd ${S.root} && nvim ${nx.path}`)}</div>
+        <div class="row"><button class="btn pri" data-day="${nx.day}">Read the lesson</button></div></div>`
+      : `<div class="card next"><div class="info"><div class="eyebrow">All 30 days done</div><h3>Stay sharp with the daily drill</h3>
+         <div class="sub" style="margin:0">A fresh set of exercises every day, drawn from everything you learned.</div></div>
+         <button class="btn pri" data-v="drill">Open daily drill</button></div>`}
+    <div class="stats">
+      <div class="card stat"><div class="v">${done}<span style="font-size:15px;color:var(--muted)"> / ${S.lessons.length}</span></div><div class="k">lessons done</div></div>
+      <div class="card stat"><div class="v">${S.streak}</div><div class="k">day streak</div></div>
+      <div class="card stat"><div class="v">${S.practicedToday ? "Yes" : "Not yet"}</div><div class="k">practised today</div></div>
+      <div class="card stat"><div class="v">${nx ? "Week " + nx.week : "Done"}</div><div class="k">${finish}</div></div>
+    </div>
+    <h2>The 30 days</h2>
+    <div class="grid">${Object.entries(weeks).map(([w, ls]) => `<div class="gw">
+      <div class="lbl"><b>Week ${w}</b>${esc(ls[0].weekTitle)}</div>
+      ${ls.map(l => `<button class="cell ${l.done ? "done" : l.started ? "started" : ""} ${nx && nx.day === l.day ? "next" : ""}" data-day="${l.day}"
+          title="${esc(l.title)}"><b>${l.done ? "✓ " : ""}Day ${l.day}</b>${esc(l.title)}</button>`).join("")}</div>`).join("")}</div>
+    <h2>The daily routine</h2>
+    <div class="card routine">
+      <div><b>5 min</b><span>Warm up: today's drill, or yesterday's "Check yourself".</span></div>
+      <div><b>15 min</b><span>Today's lesson, top to bottom, inside Neovim.</span></div>
+      <div><b>5 min</b><span>Use the new keys on something real: a config file, a commit message.</span></div>
+    </div>
+    <h2>Start the tools</h2>
+    <div class="card"><div class="sub" style="margin:0">For a fresh warm-up, this creates today's drill and opens it in Neovim:</div>
+      ${cmd(`cd ${S.root} && ./practice drill`)}
+      <div class="sub" style="margin:0">Ticking a day here and ticking it in <code>PROGRESS.txt</code> with <kbd>r</kbd><kbd>x</kbd> are the same thing.</div></div>
+    <footer>Keys on this page: <kbd>j</kbd> <kbd>k</kbd> next / previous lesson · <kbd>x</kbd> mark done · <kbd>1</kbd>–<kbd>4</kbd> switch tab · <kbd>/</kbd> search the cheat sheet</footer>`;
+}
+
+async function renderLesson() {
+  const l = byDay(cur);
+  if (!cache[cur]) cache[cur] = await api(`/api/lesson?day=${cur}`);
+  const t = cache[cur], changed = t.mine !== t.original;
+  if (!changed) lessonTab = "original";
+  $("#view").innerHTML = `
+    <div class="lesson-head"><div class="info">
+      <div class="eyebrow">Week ${l.week} · ${esc(l.weekTitle)}</div>
+      <h1>Day ${l.day}: ${esc(l.title)}</h1><p class="sub" style="margin-bottom:8px">${esc(l.goal)}</p>
+      <span class="pill">${esc(l.minutes)} min</span>
+      ${l.done ? `<span class="pill ok">Done${l.doneOn ? " on " + l.doneOn : ""}</span>` : changed ? `<span class="pill warn">In progress</span>` : `<span class="pill">Not started</span>`}
+    </div>
+    <div class="row"><button class="btn ${l.done ? "" : "pri"}" data-toggle="${l.day}">${l.done ? "Mark as not done" : "Mark as done"}</button></div></div>
+    ${cmd(`cd ${S.root} && nvim ${l.path}`)}
+    <div class="row" style="justify-content:space-between;margin:14px 0 10px">
+      <div class="seg"><button data-tab="original" class="${lessonTab === "original" ? "on" : ""}">Lesson</button>
+        <button data-tab="mine" class="${lessonTab === "mine" ? "on" : ""}" ${changed ? "" : "disabled"}>My working copy</button></div>
+      <div class="row">${changed ? `<button class="btn ghost" data-reset="${l.day}">Reset lesson to original</button>` : ""}
+        ${cur > 1 ? `<button class="btn" data-day="${cur - 1}">← Day ${cur - 1}</button>` : ""}
+        ${byDay(cur + 1) ? `<button class="btn" data-day="${cur + 1}">Day ${cur + 1} →</button>` : ""}</div>
+    </div>
+    <div class="card" style="padding:0">${doc(t[lessonTab])}</div>
+    <footer>Read here, practise in Neovim: the highlighted <b>--&gt;</b> lines are the ones you edit in the file.</footer>`;
+}
+
+async function renderDrill() {
+  const todays = S.drills.filter(n => n.startsWith(S.today));
+  if (!drillName || !S.drills.includes(drillName)) drillName = todays[0] || S.drills[0] || null;
+  let body = `<div class="empty">No drill yet. Create today's and open it in Neovim.</div>`;
+  if (drillName) {
+    const d = cache["d" + drillName] || (cache["d" + drillName] = await api(`/api/drill?name=${drillName}`));
+    body = cmd(`cd ${S.root} && nvim drills/${drillName}`) + `<div class="card" style="padding:0">${doc(d.text, { skipHead: false })}</div>`;
+  }
+  const level = Math.max(1, ...S.lessons.filter(l => l.done).map(l => l.day));
+  $("#view").innerHTML = `
+    <div class="eyebrow">Warm-up</div><h1>Daily drill</h1>
+    <p class="sub">A new set of short exercises every day, with different words and values each time. It only uses skills from the lessons you have ticked off (currently up to Day ${level}), and leans towards the most recent ones.</p>
+    <div class="row">
+      ${todays.length ? "" : `<button class="btn pri" data-newdrill="0">Create today's drill</button>`}
+      <button class="btn" data-newdrill="1">${todays.length ? "Give me another variation" : "Create a variation"}</button>
+    </div>
+    ${S.drills.length ? `<h2>Your drills</h2><div class="chips">${S.drills.slice(0, 21).map(n =>
+      `<button class="${n === drillName ? "on" : ""}" data-drill="${n}">${n.replace(".txt", "")}</button>`).join("")}</div>` : ""}
+    ${body}
+    <footer>Shortcut from the terminal: <code>./practice drill</code> creates today's drill and opens it in Neovim.</footer>`;
+}
+
+async function renderCheats(q = "") {
+  if (cheatText === null) cheatText = (await api("/api/cheatsheet")).text;
+  const blocks = cheatText.split(/\n\s*\n/).slice(1).map(b => b.split("\n").filter(l => !/^vim: set/.test(l))).filter(b => b.length > 1);
+  const ql = q.toLowerCase();
+  const shown = blocks.filter(b => !ql || b.some(l => l.toLowerCase().includes(ql)));
+  if (!$("#cheatq")) {
+    $("#view").innerHTML = `<div class="eyebrow">Reference</div><h1>Cheat sheet</h1>
+      <p class="sub">Every key from the course. "Space" is your leader key. Inside Neovim, <kbd>Space</kbd> <kbd>s</kbd> <kbd>k</kbd> searches all key mappings.</p>
+      <input type="search" id="cheatq" placeholder="Filter, for example: rename, hunk, split, macro…" autocomplete="off">
+      <div class="cheats" id="cheats"></div>`;
+    $("#cheatq").addEventListener("input", e => renderCheats(e.target.value));
+  }
+  $("#cheats").innerHTML = shown.length ? shown.map(b => `<div class="card"><h4>${esc(b[0].trim())}</h4>${
+    doc((ql ? b.slice(1).filter(l => l.toLowerCase().includes(ql)) : b.slice(1)).join("\n"), { skipHead: false, query: "" })}</div>`).join("")
+    : `<div class="empty">Nothing matches "${esc(q)}".</div>`;
+}
+
+async function render() {
+  renderChrome();
+  try {
+    if (view === "overview") renderOverview();
+    else if (view === "lesson") await renderLesson();
+    else if (view === "drill") await renderDrill();
+    else { $("#view").innerHTML = ""; await renderCheats(); }
+  } catch (e) { $("#view").innerHTML = `<div class="empty">Something went wrong: ${esc(e.message)}</div>`; }
+}
+function go(v, day) {
+  view = v; if (day) cur = day;
+  location.hash = v === "lesson" ? `#/day/${cur}` : `#/${v}`;
+  render(); window.scrollTo(0, 0);
+}
+async function refresh() { S = await api("/api/state"); }
+async function toggle(day) {
+  const l = byDay(day);
+  S = await api("/api/toggle", { day, done: !l.done });
+  toast(l.done ? `Day ${day} unticked` : `Day ${day} done. Nice.`);
+  render();
+}
+
+document.addEventListener("click", async e => {
+  const t = e.target.closest("[data-toggle],[data-copy],[data-day],[data-v],[data-tab],[data-reset],[data-newdrill],[data-drill]");
+  if (!t) return;
+  const d = t.dataset;
+  if (d.toggle) { e.stopPropagation(); return toggle(+d.toggle); }
+  if (d.copy) return copy(d.copy);
+  if (d.tab) { lessonTab = d.tab; return render(); }
+  if (d.reset) {
+    if (!confirm(`Reset Day ${d.reset} to the original lesson text?\n\nYour edits in that file will be lost. Close the file in Neovim first.`)) return;
+    S = await api("/api/reset", { day: +d.reset }); delete cache[+d.reset]; lessonTab = "original"; toast("Lesson reset"); return render();
+  }
+  if (d.newdrill) {
+    const r = await api("/api/drill", { new: d.newdrill === "1" });
+    S = r.state; drillName = r.name; cache["d" + r.name] = r; toast("Drill ready"); return render();
+  }
+  if (d.drill) { drillName = d.drill; return render(); }
+  if (d.day) return go("lesson", +d.day);
+  if (d.v) return go(d.v);
+});
+document.addEventListener("keydown", e => {
+  if (e.target.matches("input, textarea") || e.metaKey || e.ctrlKey || e.altKey) { if (e.key === "Escape") e.target.blur(); return; }
+  const views = ["overview", "lesson", "drill", "cheats"];
+  if (e.key >= "1" && e.key <= "4") return go(views[+e.key - 1]);
+  if (e.key === "j" || e.key === "k") {
+    const n = view === "lesson" ? cur + (e.key === "j" ? 1 : -1) : (nextLesson() || S.lessons[0]).day;
+    if (byDay(n)) go("lesson", n);
+  }
+  if (e.key === "x" && view === "lesson") toggle(cur);
+  if (e.key === "/") { e.preventDefault(); go("cheats"); setTimeout(() => $("#cheatq") && $("#cheatq").focus(), 50); }
+});
+function fromHash() {
+  const m = location.hash.match(/^#\/(day\/(\d+)|overview|drill|cheats)/);
+  if (!m) return;
+  if (m[2]) { view = "lesson"; cur = +m[2]; } else view = m[1];
+}
+window.addEventListener("hashchange", () => { const v = view, c = cur; fromHash(); if (v !== view || c !== cur) render(); });
+// Pick up ticks made in Neovim (PROGRESS.txt) and edits to lesson files when you come back to this tab.
+window.addEventListener("focus", async () => {
+  const before = JSON.stringify(S); await refresh();
+  Object.keys(cache).forEach(k => delete cache[k]);
+  if (view === "lesson" || JSON.stringify(S) !== before) render();
+});
+
+(async () => {
+  await refresh();
+  cur = (nextLesson() || S.lessons[0]).day;
+  fromHash();
+  render();
+})();
+</script>
+</body>
+</html>

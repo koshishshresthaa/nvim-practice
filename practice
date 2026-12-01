@@ -1,0 +1,54 @@
+#!/usr/bin/env bash
+# Neovim practice course launcher.
+#   ./practice next       open the next unfinished lesson in Neovim
+#   ./practice tmux       same, inside a tmux workspace: Neovim left, shell right
+#   ./practice status     show how far you are
+#   ./practice ui         start the optional web UI (http://localhost:8765)
+#   ./practice drill      a NEW drill every time, covering the lessons you have ticked
+#   ./practice drill last reopen the drill you were working on
+set -euo pipefail
+cd "$(dirname "$(readlink -f "$0")")"
+
+case "${1:-next}" in
+  next)
+    file="$(grep -m1 -E '^\s*\[ \]\s+Day' PROGRESS.txt | awk '{print $NF}')"
+    if [ -z "$file" ]; then echo "All 30 days are done. Try: ./practice drill"; exit 0; fi
+    exec nvim "$file"
+    ;;
+  tmux)
+    session="${PRACTICE_SESSION:-practice}"
+    if [ -n "${TMUX:-}" ]; then
+      echo "You are already inside tmux. Use ./practice here, or detach first with Ctrl-b d."
+      exit 0
+    fi
+    if ! tmux has-session -t "=$session" 2>/dev/null; then
+      file="$(grep -m1 -E '^\s*\[ \]\s+Day' PROGRESS.txt | awk '{print $NF}')"
+      left="$(tmux new-session -d -P -F '#{pane_id}' -s "$session" -n practice -c "$PWD")"
+      right="$(tmux split-window -h -d -P -F '#{pane_id}' -t "$left" -l 38% -c "$PWD")"
+      tmux send-keys -t "$left" "nvim ${file:-PROGRESS.txt}" Enter
+      tmux send-keys -t "$right" "clear && ./practice status" Enter
+      tmux select-pane -t "$left"
+    fi
+    [ -n "${PRACTICE_NO_ATTACH:-}" ] || exec tmux attach -t "=$session"
+    ;;
+  status)
+    done_count="$(grep -c -E '^\s*\[[xX]\]\s+Day' PROGRESS.txt || true)"
+    echo "$done_count / 30 days done"
+    grep -m1 -E '^\s*\[ \]\s+Day' PROGRESS.txt | sed -E 's/^\s*\[ \]\s+/Next: /' || true
+    ;;
+  ui)
+    exec python3 tools/server.py "${2:-8765}"
+    ;;
+  drill)
+    if [ "${2:-}" = "last" ]; then
+      file="$(python3 tools/drill.py --last)"
+    else
+      file="$(python3 tools/drill.py)"
+    fi
+    exec nvim "$file"
+    ;;
+  *)
+    sed -n '2,8p' "$0" | sed 's/^# \{0,1\}//'
+    exit 1
+    ;;
+esac

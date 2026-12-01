@@ -1,0 +1,109 @@
+DAY 27 - CUSTOMISING LAZYVIM
+============================
+Goal: change a setting, add a key, add a plugin, and know how to undo it.
+Time: 25 minutes
+
+You waited four weeks for this on purpose. Now you know which defaults
+actually bother you.
+
+WHERE THINGS LIVE
+    ~/.config/nvim/
+        lua/config/options.lua     settings          (like settings.json)
+        lua/config/keymaps.lua     your own keys     (like keybindings.json)
+        lua/config/autocmds.lua    automatic actions
+        lua/plugins/*.lua          plugins and their settings
+        lazyvim.json               which LazyVim "extras" are switched on
+
+    Space f c     find a file in your config folder, from anywhere
+
+    Changes apply when you restart Neovim.
+
+------------------------------------------------------------------------------
+TASK 1 - Change an option
+    1. Press  Space f c,  open  options.lua.
+    2. You will see  vim.opt.scrolloff = 999  (it keeps the cursor line
+       centred). Add below it:
+
+            vim.opt.colorcolumn = "88"
+
+    3. Save, quit (Space q q), start nvim again. A vertical guide line
+       appears at column 88 in every file.
+    4. Keep it or delete the line. Your choice.
+
+TASK 2 - Try options live before saving them
+    Any option can be tested for the current session only:
+            :set relativenumber!       toggle relative line numbers
+            :set wrap!                 toggle line wrapping
+    LazyVim also has toggles under  Space u.  Press  Space u  and read
+    the list. Try  Space u w  (wrap) and  Space u l  (line numbers).
+
+TASK 3 - Add your own key
+    1. Space f c,  open  keymaps.lua.  Add:
+
+            vim.keymap.set("i", "jk", "<Esc>", { desc = "Leave insert mode" })
+
+    2. Restart. In Insert mode type  jk  quickly: you are back in Normal
+       mode without reaching for Esc. Many people love this one.
+    3. Add a second key that runs the practice shop:
+
+            vim.keymap.set("n", "<leader>r", function()
+              Snacks.terminal("python3 playground/main.py; read")
+            end, { desc = "Run practice shop" })
+
+       Restart, open the project and press  Space r.
+
+TASK 4 - Switch on a LazyVim extra
+    Extras are ready-made bundles: languages, debugger, test runner, AI.
+    1. Type  :LazyExtras
+    2. Move with j / k. Press  x  on an extra to enable or disable it.
+       Enabled ones are listed at the top.
+    3. Enable the ones that match your real work, for example:
+            lang.typescript   lang.json   lang.yaml   lang.docker
+            lang.markdown     test.core   dap.core    ai.claudecode
+       (lang.python is already on.)
+    4. Restart Neovim. Missing tools install themselves.
+
+TASK 5 - Add a plugin by hand
+    1. Create the file  ~/.config/nvim/lua/plugins/theme.lua  with:
+
+            return {
+              { "LazyVim/LazyVim", opts = { colorscheme = "catppuccin" } },
+            }
+
+    2. Restart. The colours changed.
+    3. Try others live:  Space u C  opens a theme picker with preview.
+    4. Delete theme.lua to go back to the default.
+
+    Every plugin's README shows a block like this for "lazy.nvim".
+    You paste it into a file in lua/plugins/ and restart.
+
+TASK 6 - The three maintenance screens
+    Space l       Lazy: your plugins.  U updates all,  q closes.
+    Space c m     Mason: language servers and formatters. q closes.
+    :checkhealth  diagnoses problems. Search it with / for ERROR.
+
+TASK 7 - When you break your config
+    It will happen, and it is fine.
+    1. Read the error: it names the file and the line.
+    2. Open that file with plain  nvim ~/.config/nvim/lua/config/keymaps.lua
+    3. Fix or delete the line.
+    Tip: put ~/.config/nvim under git (git init, commit). Then every
+    experiment is one  git restore  away from being undone.
+
+------------------------------------------------------------------------------
+TODAY'S KEYS
+    Space f c       open a config file        Space u ...   toggles
+    :LazyExtras     bundles                   Space l       plugins
+    Space c m       Mason                     Space u C     colour schemes
+    :checkhealth
+
+RULE OF THUMB
+    Add a customisation only after the same annoyance hit you three times.
+
+CHECK YOURSELF
+    [ ] Check with  Space s k  that a key you would like is still free,
+        then map it to something you do every day.
+    [ ] Enable one extra you need for work.
+    [ ] Update your plugins from the Lazy screen.
+
+vim: set nospell:

@@ -1,0 +1,102 @@
+DAY 26 - PROJECT-WIDE REPLACE AND THE QUICKFIX LIST
+===================================================
+Goal: change something across many files safely.       Time: 25 minutes
+
+Start:   cd ~/nvim-practice && nvim     Commit everything first, so you
+can undo any experiment with lazygit.
+
+THREE TOOLS, FROM SAFEST TO MOST POWERFUL
+
+    1. Space c r      rename a SYMBOL (Day 15). Understands code. Use it
+                      whenever the thing is a function, class or variable.
+    2. Space s r      search and replace TEXT in all files, with a preview.
+                      (VS Code: Ctrl+Shift+H)
+    3. Quickfix list  a list of locations you can run any command on.
+
+------------------------------------------------------------------------------
+PART 1 - SEARCH AND REPLACE PANEL
+
+TASK 1  Press  Space s r.  A panel opens on the right with fields.
+        The cursor is already on the "Search:" line, in Insert mode.
+        1. Type   in stock
+        2. Esc, go down one line to "Replace:" with j, press  A  and type
+           available
+        3. Esc, go down to "Files Filter:" with j, press  A  and type  *.py
+        4. Esc. The results below update live and show before / after.
+
+TASK 2  Apply it.
+        Look at the top of the panel: it lists the actions.
+        The backslash  \  is your "local leader" key here.
+            \r     replace everything shown
+            \q     send the results to the quickfix list instead
+            \c     close the panel
+        Press  \r  and confirm. Then  \c.
+
+TASK 3  Check with  Space g d  what changed. Run the program
+        (Ctrl-/  python3 playground/main.py). Then discard the changes
+        in lazygit (panel 2, select each file, d).
+
+------------------------------------------------------------------------------
+PART 2 - THE QUICKFIX LIST
+
+    The quickfix list is a to-do list of places in your code.
+    Search results, compiler errors and test failures can all fill it.
+
+    Ctrl-q       inside a search picker: send the results to quickfix
+    ]q  [q       jump to next / previous entry
+    Space x q    show / hide the quickfix window
+    :cdo {cmd}   run a command on EVERY entry
+    :cfdo {cmd}  run a command once per FILE in the list
+
+TASK 4  Fill the list.
+        1. Press  Space /  and type   item.stock
+        2. Press  Ctrl-q.  The results become the quickfix list and a
+           window opens at the bottom.
+        3. Press  ]q  several times: you travel through every match,
+           across files. [q goes back.
+
+TASK 5  Change every entry with one command.
+
+            :cdo s/item.stock/item.quantity/g | update
+
+        Read it as: on each quickfix entry, substitute on that line,
+        then save the file if it changed.
+
+TASK 6  Check the damage with  Space g d.  This was a TEXT replace, so
+        the attribute in the Item class was not renamed and the program
+        is now broken. Run it and read the error.
+        Lesson: for code symbols, prefer  Space c r.
+        Discard everything in lazygit.
+
+TASK 7  Problems as a to-do list.
+        1. Break two files on purpose: add a line  x = unknown_a  to
+           pricing.py and  y = unknown_b  to report.py. Save all (:wa).
+        2. Press  Space x x.  All problems of the project in one list.
+           Enter jumps to one. Fix it, come back, fix the next.
+        3. Remove both lines again.
+
+------------------------------------------------------------------------------
+PART 3 - CHOOSING THE RIGHT TOOL
+
+    A variable, function or class            Space c r
+    The same word in the current file        * then cgn, or :%s
+    Plain text in many files, with preview   Space s r
+    Anything exotic on many locations        Space /  Ctrl-q  :cdo
+    Something hard to describe as a rule     ask Claude Code, then review
+                                             with Space g d
+
+TODAY'S KEYS
+    Space s r            search and replace panel   (\r replace, \c close)
+    Ctrl-q (in picker)   results to quickfix
+    ]q  [q               next / previous entry      Space x q   toggle list
+    :cdo s/a/b/g | update
+
+CHECK YOURSELF
+    [ ] Replace "fruit" with "produce" everywhere in playground/
+        (Files Filter:  playground/**).
+    [ ] Run the program. Does it still work?
+    [ ] Discard the experiment.
+    [ ] Put every line containing "return" into the quickfix list and
+        walk through the first five.
+
+vim: set nospell:

@@ -1,0 +1,108 @@
+DAY 24 - SEARCH AND REPLACE
+===========================
+Goal: change many places with one command.             Time: 20 minutes
+
+THE COMMAND
+
+    :s/old/new/          first match on the current line
+    :s/old/new/g         every match on the current line
+    :%s/old/new/g        every match in the whole file     (% = all lines)
+    :%s/old/new/gc       same, but ask for each one        (c = confirm)
+    :'<,'>s/old/new/g    only inside the Visual selection
+                         (select first, then press  :  and the range
+                          '<,'> is filled in for you)
+
+    When confirming:  y yes   n no   a all remaining   q quit
+
+    While you type the command, Neovim previews the result live.
+    Press Esc instead of Enter to cancel with nothing changed.
+
+------------------------------------------------------------------------------
+TASK 1 - One line
+    Cursor on the line. Type  :s/cat/dog/  Enter.  Only the first changes.
+    Undo. Now  :s/cat/dog/g
+
+--> cat chases cat while another cat watches
+
+TASK 2 - A selection
+    Select the three lines with V and j. Press  :  then type
+    s/2025/2026/g   Enter.
+
+--> report-2025-01.csv  backup-2025-01.csv
+--> report-2025-02.csv  backup-2025-02.csv
+--> report-2025-03.csv  backup-2025-03.csv
+--> archive-2025.csv    (do not change this one)
+
+TASK 3 - With confirmation
+    Select the block below and replace "status" with "state", but answer
+    n  for the one inside the quotes.
+
+--> status = get_status()
+--> print("current status")
+--> return status
+
+    Expected:  state = get_state()  /  "current status"  /  return state
+
+TASK 4 - Whole words only
+    \<word\>  matches "word" only as a complete word.
+    Select the block, then  :s/\<id\>/user_id/g
+    "identity" and "valid" must stay untouched.
+
+--> id = lookup(identity)
+--> if valid(id):
+-->     return id
+
+TASK 5 - Reuse the last search
+    An empty pattern means "what I last searched for".
+    1. Put the cursor on  temp  and press  *
+    2. Select the block and type  :s//buffer/g
+
+--> temp = read()
+--> temp = strip(temp)
+--> send(temp)
+
+TASK 6 - Delete with replace
+    Remove the trailing semicolons: select, then  :s/;$//
+    ($ means end of line.)
+
+--> const a = 1;
+--> const b = 2;
+--> const c = 3;
+
+TASK 7 - The :g command (run a command on matching lines)
+    :g/pattern/d       delete every line that matches
+    :v/pattern/d       delete every line that does NOT match
+
+    Select the block, then  :g/DEBUG/d
+
+--> INFO  server started
+--> DEBUG loading config
+--> INFO  listening on 8080
+--> DEBUG heartbeat
+--> ERROR connection lost
+
+TASK 8 - Real file
+    Open playground/report.py and replace every  item  with  product
+    using  :%s/\<item\>/product/gc  and answer each prompt.
+    Then reset the file:  Space g h R
+
+------------------------------------------------------------------------------
+TODAY'S KEYS
+    :s/a/b/g          current line          :%s/a/b/g      whole file
+    V...:s/a/b/g      selection             add c          confirm each
+    \<word\>          whole word            :s//new/g      reuse last search
+    :g/pat/d          delete matching lines
+
+CHECK YOURSELF
+    [ ] Replace every "http:" with "https:" in the block below.
+    [ ] Delete the lines that contain "localhost".
+    [ ] Remove the trailing slash from every remaining line.
+        (Hint: any character can separate the parts, so use  :s#/$##)
+
+--> http://example.com/
+--> http://localhost:3000/
+--> http://neovim.io/
+--> http://localhost:8080/
+--> http://github.com/
+
+vim: set nospell:

@@ -1,0 +1,95 @@
+DAY 18 - BRANCHES, STASH, AMEND, UNDO
+=====================================
+Goal: run your real team workflow from lazygit.        Time: 25 minutes
+
+Start:   cd ~/nvim-practice && nvim,  then  Space g g
+Commit or discard anything pending first.
+
+    Branches panel (3):
+        n        new branch from the selected one
+        Space    check out the selected branch
+        M        merge the selected branch INTO the current one
+        d        delete branch
+        R        rename branch
+
+    Files panel (2):
+        s        stash all changes          A    amend the last commit
+    Stash panel (5):
+        Space    apply the stash            g    pop (apply and remove)
+    Commits panel (4):
+        r        reword the commit message
+    Anywhere:
+        z        undo the last git action   Z    redo
+        P        push                       p    pull
+        (this practice repo has no remote, so push/pull are for real work)
+
+------------------------------------------------------------------------------
+TASK 1 - Create a feature branch
+    1. Press  3,  then  n.
+    2. Name it:   feature/PROJ-00-weekend-discount   Enter.
+    3. The star shows you are on the new branch.
+
+TASK 2 - Work on the branch
+    1. q  to return to Neovim. Open playground/pricing.py.
+    2. Under BULK_DISCOUNT add:      WEEKEND_DISCOUNT = 0.10
+    3. Save. Space g g,  2,  Space to stage,  c  to commit:
+            [feat]: PROJ-00 add weekend discount constant
+
+TASK 3 - Amend
+    You forgot something. Amend instead of making a second commit.
+    1. q.  In pricing.py add a comment above the new constant:
+            # applied on Saturday and Sunday
+    2. Save. Space g g,  2,  stage the file.
+    3. Press  A  and confirm. The change joins the previous commit.
+    4. Press  4:  still one commit for the feature, not two.
+
+TASK 4 - Reword
+    In panel 4, cursor on your commit, press  r.
+    Change the message to:
+            [feat]: PROJ-00 add documented weekend discount
+
+TASK 5 - Stash
+    You are in the middle of something and must switch branch.
+    1. q.  In report.py add any line. Save.
+    2. Space g g,  2,  press  s,  name the stash "wip report".
+       Your working tree is clean.
+    3. Press  3,  move to the main branch (master or main), press  Space.
+    4. Go back: cursor on the feature branch, press  Space.
+    5. Press  5,  cursor on the stash, press  g  to pop it.
+       Your line in report.py is back.
+    6. Discard it:  2,  d.
+
+TASK 6 - Merge
+    1. Press  3.  Check out the main branch (Space).
+    2. Cursor on  feature/PROJ-00-weekend-discount,  press  M,  confirm.
+    3. Press  4:  the feature commit is now in main.
+    4. Cursor on the feature branch in panel 3, press  d  to delete it.
+
+    (At work you would push the branch and open a PR to develop instead
+    of merging locally. The keys up to the commit are identical.)
+
+TASK 7 - Undo
+    1. q.  Change any line in main.py and save. Space g g, stage, commit
+       with the message:   [fix]: PROJ-00 a commit I will regret
+    2. Press  z  and confirm. The commit is gone from panel 4.
+    3. Press  Z  (capital) and confirm. The commit is back.
+    4. Press  z  once more to remove it for good.
+    Undo covers commits, checkouts, merges and rebases. It does not bring
+    back a deleted branch or discarded file changes, so read the prompt
+    before you confirm a  d.
+
+------------------------------------------------------------------------------
+TODAY'S KEYS  (all inside lazygit)
+    3 then n / Space / M / d      new, checkout, merge, delete branch
+    A                             amend last commit
+    r (in Commits)                reword
+    s (in Files)                  stash        g (in Stash)   pop
+    z / Z                         undo / redo
+    P / p                         push / pull
+
+CHECK YOURSELF
+    [ ] Create bugfix/PROJ-00-tax-rounding, change one line, commit.
+    [ ] Amend the commit with a second change.
+    [ ] Switch back to main, merge the branch, delete it.
+
+vim: set nospell:

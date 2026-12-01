@@ -1,0 +1,95 @@
+DAY 4 - DELETE, COPY, PASTE, UNDO
+=================================
+Goal: rearrange text without selecting it with a mouse.   Time: 20 minutes
+
+Vim vocabulary:   delete = cut      yank = copy      put = paste
+
+    dd     delete (cut) the whole line
+    yy     yank (copy) the whole line
+    p      put (paste) AFTER the cursor / BELOW the current line
+    P      put BEFORE the cursor / ABOVE the current line
+    dw     delete from the cursor to the start of the next word
+    D      delete from the cursor to the end of the line
+    u      undo            Ctrl-r   redo
+
+Whatever you delete is also copied, so  dd  then  p  MOVES a line.
+
+------------------------------------------------------------------------------
+TASK 1 - Delete lines
+    Delete the two lines that do not belong. Use  dd  on each.
+
+--> Monday
+--> Banana
+--> Tuesday
+--> Wednesday
+--> Helicopter
+--> Thursday
+
+TASK 2 - Counts work here too
+    Put the cursor on "delete me 1" and press  3dd.
+
+--> keep me
+--> delete me 1
+--> delete me 2
+--> delete me 3
+--> keep me too
+
+TASK 3 - Move a line (cut + paste)
+    Put the steps in order. Go to a line, press  dd, move to the line that
+    should come BEFORE it, press  p.
+
+--> 1. Boil water
+--> 3. Pour water
+--> 4. Drink tea
+--> 2. Add tea bag
+
+TASK 4 - Copy a line
+    Go to the line below, press  yy  then  p.  Then press  3p.
+    You should end with five identical lines.
+
+--> echo "copy me"
+
+TASK 5 - Delete words
+    Put the cursor on the first letter of each UPPERCASE word, press  dw.
+
+--> This sentence EXTRA has some WRONG words that NOT belong.
+
+    Expected:  This sentence has some words that belong.
+
+TASK 6 - Delete to end of line
+    Put the cursor on the  #  and press  D.
+
+--> total = price * quantity  # remove this comment and everything after
+
+TASK 7 - Swap two characters and two lines
+    xp    swaps two characters (delete one, put it after the next)
+    ddp   swaps two lines
+
+    Fix "teh" with  xp  (cursor on the e).
+    Then swap the two lines with  ddp.
+
+--> world, and fix teh typo
+--> Hello
+
+TASK 8 - Time travel
+    Press  u  until this whole file is back to the start of today's lesson.
+    Then press  Ctrl-r  until everything you did is back again.
+
+------------------------------------------------------------------------------
+TODAY'S KEYS
+    dd  yy       cut line, copy line         p  P    paste after / before
+    dw  D        cut word, cut to line end   {n}dd   cut n lines
+    xp  ddp      swap characters, swap lines
+    u   Ctrl-r   undo, redo
+
+CHECK YOURSELF
+    [ ] Reverse the order of the three lines below using only dd and p.
+    [ ] Duplicate the line "three" so it appears twice.
+    [ ] Delete everything after the word "keep" on the last line.
+
+--> three
+--> two
+--> one
+--> keep this but not this part
+
+vim: set nospell:

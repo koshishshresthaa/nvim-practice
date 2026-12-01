@@ -1,0 +1,114 @@
+DAY 28 - TMUX: REVIEW, EXTRA KEYS, YOUR OWN CONFIG
+==================================================
+Goal: one command brings back your whole workspace.    Time: 25 minutes
+
+You have used tmux in small steps since Day 2. Today you check that it all
+stuck, learn the last useful keys, and tune the configuration.
+
+PART 1 - REVIEW FROM MEMORY
+    Do each line without looking anything up. Tick with rx.
+    Stuck? The answers are in TMUX.txt and the cheat sheet.
+
+    [ ] Start a session called "review" from the plain shell.
+    [ ] Split it left / right, then split the right pane top / bottom.
+    [ ] Visit all three panes.
+    [ ] Zoom one pane, unzoom it.
+    [ ] Make the left pane wider.
+    [ ] Close the bottom-right pane.
+    [ ] Create a second window, name it "run", go back to the first.
+    [ ] Produce a lot of output (seq 1 500), scroll up, search for 250.
+    [ ] Copy one line of output and paste it at the shell prompt.
+    [ ] Detach. List the sessions. Attach to "review" again.
+    [ ] Switch to your "practice" session without detaching.
+    [ ] Kill the "review" session.
+
+------------------------------------------------------------------------------
+PART 2 - THE LAST USEFUL KEYS
+
+    Ctrl-b ?        list every tmux key (q closes it). Your "Space s k".
+    Ctrl-b w        tree of all sessions and windows, Enter to jump
+    Ctrl-b q        show pane numbers; press a number to jump there
+    Ctrl-b o        go to the next pane          Ctrl-b ;   last pane
+    Ctrl-b { / }    swap the current pane with the previous / next one
+    Ctrl-b !        turn the current pane into its own window
+    Ctrl-b Space    cycle through the built-in layouts
+    Ctrl-b :        tmux command line, e.g.   :kill-session
+
+TASK 1  Press  Ctrl-b ?  and scroll the list with j / k. Find the key for
+        "Rename current session". Press q.
+
+TASK 2  Make three panes. Press  Ctrl-b q  and jump to pane 2 by number.
+        Swap it with its neighbour using  Ctrl-b {.
+
+TASK 3  Press  Ctrl-b w.  Move with j / k, expand with l, Enter to jump
+        to another window or session.
+
+------------------------------------------------------------------------------
+PART 3 - YOUR OWN CONFIG
+    Your  ~/.tmux.conf  currently has four lines: mouse support, vi keys
+    in scroll mode, and two settings that make Neovim behave well
+    (focus-events so files changed by Claude Code reload, and no delay
+    after Esc).
+
+TASK 4  Open the file in Neovim and add these lines at the end. Type the
+        first two by hand, then  yy p  and  cw / ci"  for the rest:
+
+            # Easier splits that open in the current folder
+            bind | split-window -h -c "#{pane_current_path}"
+            bind - split-window -v -c "#{pane_current_path}"
+            bind c new-window -c "#{pane_current_path}"
+
+            # Count windows and panes from 1, keep them numbered in order
+            set -g base-index 1
+            setw -g pane-base-index 1
+            set -g renumber-windows on
+
+            # Keep more scrollback, reload this file with Ctrl-b r
+            set -g history-limit 20000
+            bind r source-file ~/.tmux.conf \; display "tmux config reloaded"
+
+TASK 5  Save. In a shell pane run this once:
+
+            tmux source ~/.tmux.conf
+
+        Now try:  Ctrl-b |   Ctrl-b -   and  Ctrl-b r.
+        The same keys as Neovim's  Space |  and  Space -.  Easy to keep.
+
+------------------------------------------------------------------------------
+PART 4 - NEOVIM SESSIONS
+    tmux keeps PROGRAMS running. Neovim separately remembers your open
+    files and splits per project folder, even after a reboot.
+
+TASK 6  1. In Neovim open three files and make a split.
+        2. Quit with  Space q q.
+        3. Start  nvim  again and press  s  on the dashboard
+           (or  Space q s  from anywhere). The layout is restored.
+
+------------------------------------------------------------------------------
+PART 5 - YOUR REAL WORK LAYOUT
+    One tmux session per project, named after it:
+
+        tmux new -s myproject -c ~/path/to/project
+
+    Window 1 "code":  Neovim left, Claude Code right.
+    Window 2 "run":   servers, tests, logs.
+    Switch projects with  Ctrl-b s.  Leave with  Ctrl-b d.  Nothing stops.
+
+TASK 7  Build that layout for one of your real projects now and leave it
+        running. Tomorrow morning, attach instead of starting over.
+
+------------------------------------------------------------------------------
+TODAY'S KEYS
+    Ctrl-b ?  w  q          help, tree, pane numbers
+    Ctrl-b o  ;  {  }  !    next, last, swap, break out
+    Ctrl-b |  -  r          your new split and reload keys
+    tmux source ~/.tmux.conf
+    Space q s               restore Neovim session
+
+CHECK YOURSELF
+    [ ] Split with your new keys and confirm the pane opens in the same
+        folder (run pwd).
+    [ ] Find a key you did not know in  Ctrl-b ?  and try it.
+    [ ] Detach, reattach, and restore your Neovim files.
+
+vim: set nospell:

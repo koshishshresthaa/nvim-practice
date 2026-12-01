@@ -1,0 +1,83 @@
+DAY 1 - MODES, SAVING, QUITTING
+===============================
+Goal: never feel trapped in Neovim again.           Time: 15 minutes
+
+THE ONE IDEA
+    VS Code has one mode: you type, text appears.
+    Neovim has modes. The two you need today:
+
+        NORMAL mode   keys are COMMANDS (move, delete, copy...)
+        INSERT mode   keys are TEXT
+
+    Neovim starts in Normal mode. Look at the bottom-left corner of the
+    screen: it says NORMAL or INSERT.
+
+        i      go from Normal to Insert  (i = insert)
+        Esc    go from Insert back to Normal
+
+    Rule for life: when you are not typing text, be in Normal mode.
+
+------------------------------------------------------------------------------
+TASK 1 - Move down to the practice line
+    Press  j  a few times to go down, k to go up. (More on Day 2.)
+    Move the cursor onto the line below that starts with -->
+
+--> My name is
+
+TASK 2 - Type something
+    1. Put the cursor on the line above.
+    2. Press  A   (capital A: jump to the end of the line and insert)
+    3. Type a space and your name.
+    4. Press  Esc.   Bottom-left says NORMAL again.
+
+TASK 3 - Undo and redo
+    1. Press  u         your name disappears   (u = undo)
+    2. Press  Ctrl-r    it comes back          (redo)
+    3. Do both three times until it feels boring.
+
+TASK 4 - Insert in the middle
+    Move onto the X below using  l (right) and h (left), press  i,
+    type the word  really  and a space, then Esc.
+
+--> Neovim is Xfun.
+
+    Expected:  Neovim is really Xfun.
+
+TASK 5 - Save
+    In Normal mode type   :w   and press Enter.     (w = write)
+    The bottom line confirms the file was written.
+
+TASK 6 - Quit and come back
+    1. Type   :q   Enter.                           (q = quit)
+    2. In the terminal run:   nvim week1/day01-modes.txt
+    3. Your changes are still here.
+
+TASK 7 - The emergency exit
+    1. Press  A  on the line below and type some rubbish. Press Esc.
+
+--> Do not keep what I type here:
+
+    2. Type  :q  Enter.  Neovim refuses, because you have unsaved changes.
+    3. Type  :q!  Enter.  The ! means "I mean it, throw my changes away".
+    4. Open the file again. The rubbish is gone.
+
+------------------------------------------------------------------------------
+TODAY'S KEYS
+    i        insert before the cursor
+    A        insert at end of line
+    Esc      back to Normal mode
+    u        undo                  Ctrl-r   redo
+    :w       save                  :q       quit
+    :wq      save and quit         :q!      quit, discard changes
+
+CHECK YOURSELF (no peeking above)
+    [ ] Add the word "done" at the end of the line below.
+    [ ] Undo it. Redo it.
+    [ ] Save and quit with ONE command.
+
+--> Day one is
+
+AFTER THE LESSON
+    Open PROGRESS.txt and tick Day 1:   nvim PROGRESS.txt
+
+vim: set nospell:

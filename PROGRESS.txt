@@ -1,0 +1,54 @@
+PROGRESS
+========
+
+Tick a day off: put the cursor between the brackets and press  r  then  x
+Save with  :w  and quit with  :q
+
+WEEK 1  SURVIVAL
+    [ ] Day 1   week1/day01-modes.txt
+    [ ] Day 2   week1/day02-moving.txt
+    [ ] Day 3   week1/day03-insert.txt
+    [ ] Day 4   week1/day04-delete-copy-paste.txt
+    [ ] Day 5   week1/day05-review.txt
+
+WEEK 2  THE VIM LANGUAGE
+    [ ] Day 6   week2/day06-operators.txt
+    [ ] Day 7   week2/day07-text-objects.txt
+    [ ] Day 8   week2/day08-line-jumps.txt
+    [ ] Day 9   week2/day09-search-and-dot.txt
+    [ ] Day 10  week2/day10-visual-and-review.txt
+
+WEEK 3  LAZYVIM AS YOUR IDE
+    [ ] Day 11  week3/day11-files-and-buffers.txt
+    [ ] Day 12  week3/day12-explorer.txt
+    [ ] Day 13  week3/day13-project-search.txt
+    [ ] Day 14  week3/day14-splits-and-terminal.txt
+    [ ] Day 15  week3/day15-code-intelligence.txt
+
+WEEK 4  GIT + CLAUDE CODE
+    [ ] Day 16  week4/day16-lazygit-basics.txt
+    [ ] Day 17  week4/day17-git-in-the-editor.txt
+    [ ] Day 18  week4/day18-branches-stash-undo.txt
+    [ ] Day 19  week4/day19-claude-code-side-by-side.txt
+    [ ] Day 20  week4/day20-review-ship-a-feature.txt
+
+WEEK 5  SPEED
+    [ ] Day 21  week5/day21-jumping-anywhere.txt
+    [ ] Day 22  week5/day22-code-aware-editing.txt
+    [ ] Day 23  week5/day23-registers.txt
+    [ ] Day 24  week5/day24-search-and-replace.txt
+    [ ] Day 25  week5/day25-macros.txt
+
+WEEK 6  GRADUATION
+    [ ] Day 26  week6/day26-project-replace-quickfix.txt
+    [ ] Day 27  week6/day27-customising.txt
+    [ ] Day 28  week6/day28-tmux-and-sessions.txt
+    [ ] Day 29  week6/day29-capstone.txt
+    [ ] Day 30  week6/day30-graduation.txt
+
+NOTES TO MYSELF (things that felt slow, keys I keep forgetting)
+-->
+-->
+-->
+
+vim: set nospell:

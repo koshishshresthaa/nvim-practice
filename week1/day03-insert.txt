@@ -1,0 +1,97 @@
+DAY 3 - GETTING INTO INSERT MODE THE SMART WAY
+==============================================
+Goal: start typing exactly where you need to, in one key.   Time: 20 minutes
+
+Beginners press  i  and then walk to the right spot with arrows.
+Instead, choose the insert key that already puts you there.
+
+    i    insert BEFORE the cursor        a    insert AFTER the cursor
+    I    insert at START of the line     A    insert at END of the line
+    o    open a new line BELOW           O    open a new line ABOVE
+
+Always press Esc when you have finished typing.
+
+------------------------------------------------------------------------------
+TASK 1 - i versus a
+    Put the cursor on the letter  c  in each line.
+    Line 1: press  i  and type  X  then Esc.     Expected:  abXcde
+    Line 2: press  a  and type  X  then Esc.     Expected:  abcXde
+
+--> abcde
+--> abcde
+
+TASK 2 - I and A
+    With the cursor anywhere on the line:
+    press  I  and type   Start:   and a space, then Esc.
+    press  A  and type a space and   :End   then Esc.
+
+--> the middle
+
+    Expected:  --> Start: the middle :End
+    (Yes, I put the text after the arrow. I goes to the first character.)
+
+TASK 3 - o and O
+    Put the cursor on the line "second". Press  O  and type  first.  Esc.
+    Put the cursor on the line "second". Press  o  and type  third.  Esc.
+
+second
+
+    Expected, top to bottom:  first / second / third
+
+TASK 4 - Small fixes without Insert mode
+    x     delete the character under the cursor
+    r     replace ONE character (press r, then the new character)
+
+    Fix the sentence using only  x  and  r :
+
+--> Thhe quick brpwn fox jumpps over teh lazy dig
+
+    Expected:  The quick brown fox jumps over the lazy dog
+    ("teh" needs two r presses: one on the e, one on the h.)
+
+TASK 5 - Build a list
+    Using only  o  to create each new line, add four more fruits.
+    Tip: after Esc, pressing  o  again starts the next line.
+
+--> Shopping list:
+    - apples
+
+TASK 6 - Finish the sentences. Use  A  for each one, never the arrows.
+
+--> My editor is
+--> My leader key is
+--> To save a file I type
+
+------------------------------------------------------------------------------
+GOOD TO KNOW
+    LazyVim closes brackets and quotes for you: type ( and you get ().
+    Just keep typing; typing the closing ) yourself steps over it.
+
+TODAY'S KEYS
+    i a      insert before / after cursor
+    I A      insert at start / end of line
+    o O      new line below / above
+    x        delete character
+    r{c}     replace character with c
+
+CHECK YOURSELF
+    [ ] Add a line ABOVE the line below that says "top".
+    [ ] Add a line BELOW it that says "bottom".
+    [ ] Change the word "midle" to "middle" (a + one letter).
+    [ ] Save and quit.
+
+--> midle
+
+------------------------------------------------------------------------------
+TMUX MINUTE 2 - Two panes                                          (3 min)
+    Your workspace has two PANES: Neovim left, a shell right.
+
+    1. Ctrl-b Right arrow    the cursor moves to the shell. Run:  ls
+    2. Ctrl-b Left arrow     back to Neovim.   Repeat five times.
+    3. Ctrl-b z              ZOOM: Neovim fills the whole window.
+    4. Ctrl-b z              again: the shell is back.
+
+    New:   Ctrl-b arrow   move between panes        Ctrl-b z   zoom
+    Habit: zoom in while you do a lesson, zoom out when you need the shell.
+
+vim: set nospell:

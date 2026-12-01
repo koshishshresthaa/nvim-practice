@@ -1,0 +1,103 @@
+DAY 17 - GIT CHANGES INSIDE THE EDITOR
+======================================
+Goal: review and undo your own changes hunk by hunk.   Time: 20 minutes
+
+Start:   cd ~/nvim-practice && nvim     and open playground/report.py
+
+Make sure everything is committed first (Space g g, stage all, commit).
+
+THE GUTTER
+    The thin column left of the line numbers shows git status per line:
+        green bar   added lines
+        blue bar    changed lines
+        red mark    deleted lines
+    A block of neighbouring changes is called a HUNK.
+
+    ]h   [h         jump to next / previous hunk
+    Space g h p     preview the hunk (shows the old text inline)
+    Space g h r     reset the hunk (throw this one change away)
+    Space g h s     stage the hunk
+    Space g h R     reset the whole file
+    Space g h b     blame: who changed this line, in which commit
+    Space g d       picker with every changed hunk in the project
+    Space g s       picker with every changed file
+    Space g l       commit log          Space g f   history of this file
+
+------------------------------------------------------------------------------
+TASK 1 - Create three hunks
+    In report.py make these changes, then save:
+      a) In stock_report change  "OUT OF STOCK"  to  "SOLD OUT"
+      b) Add a blank line and a comment  # TODO: add currency  above the
+         price_list function.
+      c) Delete the docstring line of category_summary.
+    Look at the gutter: you should see blue, green and red marks.
+
+TASK 2 - Walk the hunks
+    Press  gg,  then  ]h  three times. Then  [h  to walk back.
+
+TASK 3 - Preview
+    On each hunk press  Space g h p.  The previous version appears inline
+    so you can compare. Move the cursor to dismiss it.
+
+TASK 4 - Undo one hunk only
+    1. Go to the deleted docstring hunk.
+    2. Press  Space g h r.  The docstring is back. The other two changes
+       are untouched.
+
+    VS Code equivalent: clicking the gutter and pressing "Revert Change".
+
+TASK 5 - Stage one hunk, commit it
+    1. Go to the "SOLD OUT" hunk. Press  Space g h s.
+    2. Space g g  ->  panel 2: report.py is partly staged.
+    3. Commit:   [refactor]: PROJ-00 rename out of stock label
+    4. q.  One hunk (the TODO comment) is still uncommitted.
+
+TASK 6 - Reset the file
+    Press  Space g h R.  The remaining change disappears.
+
+TASK 7 - Blame and history
+    1. Cursor on the "SOLD OUT" line. Press  Space g h b.
+       You see the commit you just made. Move the cursor to close it.
+    2. Press  Space g f.  The commits that touched this file are listed,
+       with a preview of each diff. Esc to close.
+    3. Press  Space g l  for the log of the whole project.
+
+TASK 8 - Review changes across files
+    1. Change one line in pricing.py and one in inventory.py. Save both
+       (:wa).
+    2. Press  Space g d.  Every hunk in the project, with preview.
+       Enter jumps to it.
+    3. Reset both files (Space g h R in each, or  d  in lazygit).
+
+------------------------------------------------------------------------------
+TODAY'S KEYS
+    ]h  [h                 next / previous hunk
+    Space g h p / r / s    preview, reset, stage hunk
+    Space g h R            reset file          Space g h b   blame line
+    Space g d              all hunks           Space g s     changed files
+    Space g l / g f        project log / file history
+
+CHECK YOURSELF
+    [ ] Make two changes in main.py. Reset only the second one.
+    [ ] Stage the first one from the editor and commit it in lazygit.
+    [ ] Find the commit that last changed line 1 of pricing.py.
+
+------------------------------------------------------------------------------
+TMUX MINUTE 8 - Copying text out of a pane                         (4 min)
+    Error messages and command output often need to go into Neovim or
+    into a prompt for Claude Code.
+
+    1. In the shell pane run:    git log --oneline
+    2. Ctrl-b [      scroll mode. Move onto a commit line with k.
+    3. 0             start of the line.
+    4. Space         start selecting.   $  extends to the end of the line.
+    5. Enter         copy and leave scroll mode.
+    6. Ctrl-b ]      paste at the shell prompt. (Delete it with Ctrl-u.)
+    7. Go to Neovim, press  o  and then  Ctrl-b ]  to paste it there.
+
+    New:   Space ... Enter   select and copy (in scroll mode)
+           Ctrl-b ]          paste
+    For the Windows clipboard: hold Shift, drag with the mouse, then
+    Ctrl+Shift+C.
+
+vim: set nospell:

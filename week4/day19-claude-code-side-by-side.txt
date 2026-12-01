@@ -1,0 +1,105 @@
+DAY 19 - NEOVIM AND CLAUDE CODE SIDE BY SIDE
+============================================
+Goal: let Claude Code write, and review every change in Neovim.
+Time: 25 minutes
+
+THE SETUP
+    The workspace you have used since Day 2: Neovim left, shell right.
+
+    1. In a terminal:
+            cd ~/nvim-practice
+            ./practice tmux
+    2. Left pane: quit the lesson and start plain  nvim  so you get the
+       whole project (:q, then type nvim).
+    3. Right pane (Ctrl-b Right arrow):   claude
+    4. Ctrl-b Left arrow brings you back to Neovim.
+
+    By hand, the same layout is:  tmux new -s dev,  Ctrl-b %,  then nvim
+    in one pane and claude in the other.
+
+THE WORKFLOW
+        ask Claude  ->  review in Neovim  ->  keep or discard  ->  commit
+
+    You already know every review tool:
+        Space g d       every changed hunk, with preview
+        ]h  [h          walk hunks in the open file
+        Space g h p     compare a hunk with the old version
+        Space g h r     reject one hunk
+        Space g g       lazygit: reject whole files (d) or commit (c)
+
+    Neovim reloads files changed on disk when you return to its pane.
+    If a file ever looks out of date, type   :checktime
+
+------------------------------------------------------------------------------
+TASK 1 - A first request
+    Make sure everything is committed (Space g g). Then in the Claude
+    pane, ask:
+
+        In playground/report.py add a function most_expensive(items, n=3)
+        that returns the n most expensive items, and print the result
+        from playground/main.py.
+
+TASK 2 - Review without leaving Neovim
+    1. Switch to the Neovim pane (Ctrl-b, left arrow).
+    2. Press  Space g s.  Which files did Claude touch?
+    3. Press  Space g d.  Read every hunk in the preview.
+    4. Open report.py and walk the hunks with  ]h.
+    5. Go to the new function, put the cursor on a name you do not
+       recognise and press  K  or  gd.
+
+TASK 3 - Run it
+    Ctrl-/   then   python3 playground/main.py
+    Does the output look right?
+
+TASK 4 - Reject part of the work
+    Pretend you do not want the change in main.py.
+    1. Open main.py, go to the hunk (]h), press  Space g h r.
+       Or in lazygit: cursor on main.py, press  d.
+    2. Keep the change in report.py.
+
+TASK 5 - Commit what you kept
+    Space g g,  stage,  c:
+            [feat]: PROJ-00 add most expensive items report
+
+TASK 6 - Point Claude at exact code
+    1. In Neovim open pricing.py and note the line number of
+       apply_discount (bottom right of the screen shows line:column).
+    2. Ask Claude, mentioning the file and function by name:
+
+        In playground/pricing.py, apply_discount should also accept
+        percent as a string like "25%". Add a test for it.
+
+    3. Review with  Space g d.  Run the tests in the Neovim terminal:
+            cd playground && python3 -m unittest discover tests; cd ..
+    4. Commit or discard. Your choice.
+
+TASK 7 - You edit, Claude continues
+    1. In Neovim, write a comment above order_total in pricing.py:
+            # TODO: free shipping when the subtotal is above 50
+       Save.
+    2. Ask Claude:  "Implement the TODO in playground/pricing.py."
+    3. Review, test, commit.
+
+    This is the loop: small request, read every hunk, run, commit.
+
+------------------------------------------------------------------------------
+OPTIONAL UPGRADE
+    LazyVim has a Claude Code integration. In Neovim run  :LazyExtras,
+    find  ai.claudecode,  press  x  to enable it and restart. Claude Code
+    can then see your current file and selection, and shows its proposed
+    diffs inside Neovim. Try it after you are comfortable with today's
+    plain two-pane workflow.
+
+TODAY'S KEYS
+    tmux:   ./practice tmux     the workspace
+            Ctrl-b arrow        switch pane       Ctrl-b z   zoom
+    nvim:   Space g s / Space g d      what changed
+            ]h  Space g h p  Space g h r    walk, compare, reject
+            :checktime      reload files changed outside Neovim
+
+CHECK YOURSELF
+    [ ] Ask Claude for a change that touches two files.
+    [ ] Keep one file's changes, reject the other's, without the mouse.
+    [ ] Commit from lazygit with your team's message format.
+
+vim: set nospell:

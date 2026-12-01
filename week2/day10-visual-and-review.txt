@@ -1,0 +1,112 @@
+DAY 10 - VISUAL MODE + WEEK 2 REVIEW
+====================================
+Goal: select when you need to SEE the selection first.    Time: 25 minutes
+
+PART 1 - VISUAL MODE
+
+    v         select characters
+    V         select whole lines
+    Ctrl-v    select a rectangle (a "block")
+              Windows Terminal: press Ctrl-q instead, Ctrl-v pastes there.
+
+    Start a selection, extend it with ANY motion (w, $, j, ip, f, /...),
+    then press an operator:   d  c  y   >  (indent)   <  (unindent)
+
+    Esc cancels. gv re-selects the last selection.
+
+TASK 1  Cursor on "select". Press  v  then  e  e  e.  Press  d.
+
+--> Please select these three words and delete them.
+
+TASK 2  Cursor on line "b". Press  V  then  j  j.  Press  d.
+
+--> a
+--> b
+--> c
+--> d
+--> e
+
+TASK 3  Indent. Select the three lines inside the function with V and j,
+        then press  >.  Press  .  to indent once more, then  u  once.
+
+    def greet():
+    name = "world"
+    message = "hello " + name
+    print(message)
+
+TASK 4  Text objects work in Visual mode. Cursor inside the brackets:
+        press  vi(  to select the contents. Press  a(  to grow the selection
+        to include the brackets. Esc.
+
+--> result = transform(alpha, beta, gamma)
+
+TASK 5  Block mode: add "- " in front of all four lines at once.
+        Cursor on the "m" of milk. Ctrl-v (or Ctrl-q), then  3j,  then  I
+        (capital), type  "- " without the quotes, then Esc.
+
+    milk
+    eggs
+    bread
+    butter
+
+TASK 6  Block mode: delete a column. Remove the "XX" column.
+        Cursor on the first X. Ctrl-v, 3j, l, d.
+
+    id XX name
+    1  XX anna
+    2  XX ben
+    3  XX cara
+
+TASK 7  Block mode: append to every line. Cursor on the first line.
+        Ctrl-v, 2j, $, A, type a semicolon, Esc.
+
+    let a = 1
+    let b = 22
+    let c = 333
+
+------------------------------------------------------------------------------
+PART 2 - WEEK 2 REVIEW
+
+    Do not use Visual mode here unless a task says so.
+
+    R1  Change "red" to "blue".                          (ciw)
+--> The red car.
+
+    R2  Replace the string contents with:  production    (ci")
+--> environment = "development-local-test"
+
+    R3  Delete the second argument and its comma.        (f, then dt))
+--> connect(host, port)
+
+    R4  Add " # checked" to the end of all four lines.   (A ... then j .)
+--> step_one()
+--> step_two()
+--> step_three()
+--> step_four()
+
+    R5  Rename every "data" to "rows".                   (* then cgn, then .)
+--> data = read()
+--> data = clean(data)
+--> write(data)
+
+    R6  Delete this whole paragraph with one command.    (dap)
+
+    This paragraph is here only to be deleted.
+    It has no other purpose in life.
+
+    R7  Delete from the cursor on "CUT" to the word END. (d/END Enter)
+--> Keep CUT cut cut cut cut END keep
+
+------------------------------------------------------------------------------
+TODAY'S KEYS
+    v  V  Ctrl-v (Ctrl-q)     character, line, block selection
+    >  <                      indent, unindent
+    gv                        reselect
+    Block:  I  insert before, A  append after, on every line
+
+WEEKEND HOMEWORK
+    From Monday, Neovim is your main editor. This weekend, open one of your
+    real projects with   nvim .   and just look around. Press Space and
+    read the menu that appears.
+
+vim: set nospell:

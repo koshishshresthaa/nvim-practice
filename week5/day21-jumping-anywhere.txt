@@ -1,0 +1,94 @@
+DAY 21 - JUMPING ANYWHERE
+=========================
+Goal: get the cursor to anything you can see in under a second.
+Time: 20 minutes
+
+Open playground/inventory.py in a split next to this lesson (Space |).
+
+PART 1 - FLASH: JUMP TO WHAT YOU ARE LOOKING AT
+
+    s{chars}    type s, then the first 2 letters of your target.
+                Labels appear next to each match. Press the label.
+
+    (In plain Vim, s means "substitute". LazyVim replaces it with this.)
+
+    Your config keeps the cursor line in the middle of the screen
+    (scrolloff = 999), so the screen follows you and zz is automatic.
+
+TASK 1  In inventory.py look at the word  category  somewhere far from
+        the cursor. Press  s  c  a.  Every "ca" gets a letter. Press the
+        letter next to the one you want. Done.
+
+TASK 2  Do ten jumps in a row with  s:  look at a word, s + two letters
+        + label. Aim for words in different corners of the screen.
+
+TASK 3  Flash is a motion, so operators work with it:
+        d s {chars} {label}    deletes from the cursor to the target.
+        Try it once, then undo with u.
+
+------------------------------------------------------------------------------
+PART 2 - THE JUMP LIST AND MARKS
+
+    Ctrl-o      back to the previous jump position (you know this one)
+    Ctrl-i      forward again
+    g;          go to where you last CHANGED something
+    gi          go to where you last INSERTED and enter Insert mode
+    m{a-z}      set a mark, e.g.  ma
+    '{a-z}      jump to that mark's line, e.g.  'a
+    Space s m   list all marks
+
+TASK 4  In inventory.py: go to line 1 (gg), then G, then search /find,
+        then gd on a name. Now press Ctrl-o four times and watch yourself
+        travel back through every stop.
+
+TASK 5  Go to the Item class and press  ma.  Go to load_items and press
+        mb.  Now jump between them:  'a   'b   'a   'b.
+        Marks are for "I will need to come back here in a minute".
+
+TASK 6  Add a comment anywhere in inventory.py. Go to the top (gg).
+        Press  g;  and you are back at your edit. Undo the comment.
+
+------------------------------------------------------------------------------
+PART 3 - STRUCTURE JUMPS
+
+    %           jump to the matching bracket  ( ) [ ] { }
+    { }         previous / next blank line (paragraph)
+    ]f  [f      next / previous function start
+    ]c  [c      next / previous class start
+    Ctrl-d Ctrl-u   half page down / up
+    zz          centre the current line
+
+TASK 7  In inventory.py press  gg  then  ]f  repeatedly: you hop from
+        function to function. Go back with  [f.
+
+TASK 8  On the line below put the cursor on the first bracket and press
+        %  several times. Then try  d%  to delete the whole group. Undo.
+
+--> result = outer(inner(a, [1, 2, 3]), {"key": (x, y)})
+
+TASK 9  Press  }  five times in this file to hop by paragraph, then  {
+        to hop back. Combine:  d}  deletes to the end of the paragraph.
+
+------------------------------------------------------------------------------
+WHICH JUMP WHEN?
+    I can see it on screen             s
+    Same line                          f / t
+    I know the text                    /text
+    A function, class or symbol        ]f   gd   Space s s
+    Another file                       Space Space
+    Where I just was                   Ctrl-o
+    Where I just edited                g;
+
+TODAY'S KEYS
+    s{2 chars}{label}     flash jump
+    Ctrl-o Ctrl-i  g;  gi
+    m{a}  '{a}            marks
+    %  { }  ]f [f  ]c [c
+
+CHECK YOURSELF
+    [ ] Jump to the word "handle" in inventory.py with s.
+    [ ] Mark the top of the file, jump to the bottom, return with the mark.
+    [ ] Hop to the third function in the file using ]f.
+    [ ] Delete from an opening bracket to its partner with one command.
+
+vim: set nospell:

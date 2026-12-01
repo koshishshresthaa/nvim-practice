@@ -1,0 +1,4 @@
+__pycache__/
+*.pyc
+drills/
+.practice-meta.json

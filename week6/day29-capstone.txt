@@ -1,0 +1,100 @@
+DAY 29 - CAPSTONE PROJECT
+=========================
+Goal: prove to yourself that you no longer need VS Code.
+Time: 45-60 minutes
+
+Use your full setup: tmux, Neovim left, Claude Code right.
+The brief is deliberately short. HOW you do it is the exercise, so each
+part names the skills it is testing. No mouse.
+
+THE PROJECT: add a shopping basket to the practice shop.
+
+------------------------------------------------------------------------------
+PART A - Prepare                                   (tmux, lazygit)
+    [ ] Start a tmux session named "capstone" with your usual layout.
+    [ ] Create the branch  feature/PROJ-00-basket  in lazygit.
+
+PART B - Write it yourself                         (editing, text objects)
+    Create playground/basket.py from the explorer and write, by hand:
+
+        class Basket:
+            """Items a customer wants to buy."""
+
+            def __init__(self):
+                self.lines = []
+
+            def add(self, item, quantity):
+                self.lines.append((item, quantity))
+
+            def total(self):
+                pairs = [(item.price, qty) for item, qty in self.lines]
+                return order_total(pairs)
+
+    [ ] Add the missing import with a code action (Space c a) or by hand.
+    [ ] Space x x shows no problems.
+    [ ] Commit:  [feat]: PROJ-00 add basket class
+
+PART C - Refactor                                  (LSP, search, replace)
+    [ ] Rename the method  add  to  add_item  with Space c r.
+    [ ] Rename the variable  qty  to  quantity  inside total() using
+        * and cgn (three presses of . at most).
+    [ ] In main.py replace the hand-made "basket" list with a Basket
+        object. Use gd / K to check names instead of scrolling.
+    [ ] Run it (Ctrl-/). The basket total must still be 9.15.
+    [ ] Commit:  [refactor]: PROJ-00 use basket in main
+
+PART D - Delegate and review                       (Claude Code workflow)
+    Ask Claude Code:
+
+        Add tests for playground/basket.py in playground/tests/, in the
+        same unittest style as test_pricing.py. Also add a remove_item
+        method to Basket with a test.
+
+    [ ] Review every hunk with Space g d before running anything.
+    [ ] Reject at least one thing you would have written differently
+        (Space g h r), and fix it yourself.
+    [ ] Run the tests in your second tmux window:
+            cd ~/nvim-practice/playground
+            python3 -m unittest discover tests
+    [ ] Commit the tests and the method as TWO separate commits, staging
+        by file or by hunk in lazygit.
+
+PART E - Bulk edit                                 (macros, :s, registers)
+    Add these four products to data/items.json by turning the raw lines
+    below into JSON entries with ONE macro, then paste them into the file.
+
+        orange 0.6 50 fruit
+        butter 2.4 15 dairy
+        muffin 1.1 0 bakery
+        cookie 0.7 60 bakery
+
+    Target format (one per line):
+        { "name": "orange", "price": 0.6, "stock": 50, "category": "fruit" },
+
+    Hints: copy the four lines into a scratch buffer (Space f n) first.
+    Record on line one, end the macro with j, replay with 3@a.
+    If quotes get auto-paired strangely, :s can add them afterwards:
+        :%s/\(\w\+\) \(\S\+\) \(\d\+\) \(\w\+\)/{ "name": "\1", .../
+    Either way is a pass. Mind the comma on the last entry of the file.
+
+    [ ] The program runs and shows 12 products.
+    [ ] Commit:  [feat]: PROJ-00 add four products
+
+PART F - Ship                                      (git)
+    [ ] Reword one commit message in lazygit.
+    [ ] Merge the branch into main and delete it.
+    [ ] Detach from tmux, reattach, restore the Neovim session.
+
+------------------------------------------------------------------------------
+DEBRIEF  (write your answers here, in Neovim)
+
+    What was faster than in VS Code?
+-->
+
+    What was slower? (This is your practice list for next week.)
+-->
+
+    Which three keys did I use most?
+-->
+
+vim: set nospell:

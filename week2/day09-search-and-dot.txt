@@ -1,0 +1,116 @@
+DAY 9 - SEARCHING AND THE DOT COMMAND
+=====================================
+Goal: jump by searching, and repeat edits with one key.   Time: 20 minutes
+
+PART 1 - SEARCH
+
+    /text  Enter    search forward for "text"
+    ?text  Enter    search backward
+    n               next match            N    previous match
+    *               search for the word under the cursor (forward)
+    #               same, backward
+    Esc             clear the yellow highlight (LazyVim)
+
+TASK 1  Put the cursor on the first "hay" line below. Type  /needle  Enter.
+        Press  n  three more times to visit all four. Press  N  to go back.
+
+    hay hay hay needle hay hay
+    hay needle hay hay hay hay
+    hay hay hay hay needle hay
+    hay hay needle hay hay hay
+
+TASK 2  Put the cursor on the word "counter" below and press  *.
+        Keep pressing  n.  This is how you find every use of a variable.
+
+    counter = 0
+    for item in items:
+        counter = counter + 1
+    print(counter)
+
+TASK 3  Search is a motion too. Put the cursor on "DELETE" and type
+        d/STOP  Enter.  Everything up to STOP is deleted.
+
+--> Keep this. DELETE all of these words right up to STOP and keep this.
+
+------------------------------------------------------------------------------
+PART 2 - THE DOT COMMAND
+
+    .    repeat the last CHANGE
+
+    A "change" is everything from an operator (or entering Insert mode)
+    until you are back in Normal mode. One dot replays the whole thing.
+
+TASK 4  Put the cursor on the first line. Press  A;  then Esc.
+        Now press  j  then  .  on each remaining line.
+
+--> int a = 1
+--> int b = 2
+--> int c = 3
+--> int d = 4
+
+TASK 5  Delete every "very" on the line below. Put the cursor on the first
+        one and press  daw.  Then  /very  Enter, and alternate  .  and  n
+        until the line is clean (stop when n leaves the line).
+
+--> This is a very very long and very repetitive and very dull sentence.
+
+TASK 6  Rename foo to bar in three places.
+        1. Cursor on the first "foo". Press  *  (you jump to the next one).
+        2. Press  ciw  type  bar  press Esc.
+        3. Press  n  then  .   and once more  n  then  .
+
+--> foo = load(foo_path)
+--> print(foo)
+--> save(foo)
+
+        (foo_path is a different word, so * skips it. Good.)
+
+------------------------------------------------------------------------------
+PART 3 - SEARCH + CHANGE IN ONE STEP
+
+    cgn    change the next search match
+    .      then repeats it on the following match, no  n  needed
+
+TASK 7  Put the cursor at the start of the first arrow line below.
+        Type  /colour  Enter.  Then  cgn  type  color  press Esc.
+        Now just press  .  three more times.
+
+--> The colour of the sky, the colour of the sea,
+--> the colour of the grass and the colour of the sun.
+
+------------------------------------------------------------------------------
+TODAY'S KEYS
+    /text  ?text    search forward / backward
+    n  N            next / previous match
+    *  #            search word under cursor
+    .               repeat last change
+    cgn             change next match (then . . .)
+
+CHECK YOURSELF
+    [ ] Search for "hay" and count the matches shown at the bottom right.
+    [ ] Add a comma to the end of each line below using A once and . twice.
+    [ ] Rename "tmp" to "result" on the last three lines using * and cgn.
+
+--> "alpha"
+--> "beta"
+--> "gamma"
+--> tmp = fetch()
+--> clean(tmp)
+--> return tmp
+
+------------------------------------------------------------------------------
+TMUX MINUTE 5 - Scrolling back                                     (3 min)
+    Long output scrolls off the screen. tmux lets you scroll back with
+    the SAME keys you use in Neovim.
+
+    1. In the shell pane run:    seq 1 300
+    2. Ctrl-b [      enter scroll mode (a counter appears top right).
+    3. k / j, Ctrl-u / Ctrl-d, gg / G      move, exactly like Neovim.
+    4. /150  Enter   search forward.  ?42  Enter  searches backward.
+       n / N repeat the search.
+    5. q             leave scroll mode.
+
+    New:   Ctrl-b [   scroll mode        q   leave it
+    The mouse wheel also enters scroll mode; q still leaves it.
+
+vim: set nospell:

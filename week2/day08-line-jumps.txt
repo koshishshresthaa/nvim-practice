@@ -1,0 +1,104 @@
+DAY 8 - JUMPING INSIDE A LINE
+=============================
+Goal: land on any character of a line in two key presses.   Time: 15 minutes
+
+    f{c}    jump forward ONTO the next character c       (f = find)
+    t{c}    jump forward to just BEFORE c                (t = till)
+    F{c}    same as f but backward
+    T{c}    same as t but backward
+    ;       repeat the last f/t in the same direction
+    ,       repeat it in the opposite direction
+
+    They are motions, so they combine with operators:
+
+        dt,    delete up to (not including) the next comma
+        df,    delete up to AND including the next comma
+        ct)    change up to the closing bracket
+        yf.    copy up to and including the full stop
+
+------------------------------------------------------------------------------
+TASK 1 - f
+    Start at the beginning of the line. Press  fx.
+    Press  0  to return to the start, then  fq.
+    Press  0  again, then  fz.
+
+    IMPORTANT, LazyVim only: right after an f jump, pressing  f  again
+    means "next match" (the same as ;) and  F  means "previous match".
+    It does NOT start a new search. A new f search starts once you have
+    moved the cursor any other way, or pressed Esc.
+
+--> the lazy dog examined a quiet zebra
+
+TASK 2 - Repeat with ;
+    Start at the beginning. Press  fo  and then  ;  until the last "o".
+    Press  ,  to walk back.
+
+--> look, ollie took four good photos of otters
+
+TASK 3 - t stops one short
+    Start at the beginning of each line.
+    Line 1:  f(   cursor is ON the bracket.
+    Line 2:  t(   cursor is BEFORE the bracket.
+
+--> calculate_total(price, tax)
+--> calculate_total(price, tax)
+
+TASK 4 - Delete with t and f
+    Get onto the "u" of "useless" with  w  (three presses from the start).
+    Line 1: press  dt,
+    Line 2: press  df,  then  x
+
+--> keep, useless stuff, keep
+--> keep, useless stuff, keep
+
+    Expected line 1:  keep, , keep
+    Expected line 2:  keep, keep
+
+TASK 5 - Change with t
+    Cursor on the first letter of the value. Press  ct;  and type  42
+
+--> int answer = some_wrong_value;
+--> int limit = another_wrong_value;
+
+TASK 6 - Combine with yesterday
+    For each line decide: text object (ci" di( ...) or f/t motion?
+    There is more than one right answer. Pick the shortest.
+
+--> path = "/tmp/old"                 make the value /tmp/new
+--> log(level, message, context)      remove ", context"
+--> first.second.third.fourth         delete everything after "second"
+--> alpha_beta_gamma                  delete "alpha_"
+
+    One solution for each line, top to bottom:
+        ci"  then type /tmp/new
+        f,  ;  dt)            (to the second comma, delete till the bracket)
+        f.  ;  D              (jump to the second dot, delete to line end)
+        w  df_                (w onto "alpha", delete through the underscore)
+
+    Why  w  and not  fa  on the last one? See the LazyVim note in Task 1:
+    after  fa,  the f in  df_  would mean "next a". If you ever need a
+    fresh f right after an f, press Esc in between:   fa  Esc  df_
+
+------------------------------------------------------------------------------
+GOOD TO KNOW (LazyVim differences from plain Vim)
+    * f and t keep going past the end of the line if the character is
+      not on it.
+    * Right after an f jump,  f  = next match and  F  = previous match.
+      Move the cursor or press Esc to start a new f search.
+
+TODAY'S KEYS
+    f{c} t{c}      forward onto / before c
+    F{c} T{c}      backward
+    ;  ,           repeat / repeat backwards
+    dt{c} ct{c} df{c} yf{c}
+
+CHECK YOURSELF
+    [ ] Jump to the third "e" in the line below using f and ;
+    [ ] Delete from "DROP" up to but not including the full stop.
+    [ ] Change everything between the = and the ; to 100.
+
+--> every engineer deserves an excellent editor
+--> Keep this sentence DROP all of this part.
+--> int retries = some_old_value_here;
+
+vim: set nospell:
